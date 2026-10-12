@@ -1,0 +1,24 @@
+name: Supabase Keep Alive
+
+# Prevents free-tier Supabase project from pausing after 7 days of inactivity.
+# Runs every 2 days — well within the 7-day window even if a run is delayed.
+on:
+  schedule:
+    - cron: '0 3 */2 * *'  # Every 2 days at 03:00 UTC (6am EAT)
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ secrets.VITE_SUPABASE_URL }}/rest/v1/cases?select=id&limit=1" \
+            -H "apikey: ${{ secrets.VITE_SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.VITE_SUPABASE_ANON_KEY }}")
+          echo "Supabase responded with HTTP $RESPONSE"
+          if [ "$RESPONSE" != "200" ]; then
+            echo "::error::Keep-alive ping failed with HTTP $RESPONSE"
+            exit 1
+          fi
