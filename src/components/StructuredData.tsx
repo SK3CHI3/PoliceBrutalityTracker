@@ -118,7 +118,7 @@ const StructuredData = ({ cases = [], pageType = 'home', currentCase }: Structur
       "url": "https://policebrutalitytracker.co.ke",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://policebrutalitytracker.co.ke/logo.svg",
+        "url": "https://policebrutalitytracker.co.ke/icon-512.png",
         "width": 200,
         "height": 200
       }

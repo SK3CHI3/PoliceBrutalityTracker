@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Case } from '@/types';
 import { formatCaseDate } from '@/lib/caseTypes';
+import KenyaMark from '@/components/KenyaMark';
 
 const SiteFooter = ({ cases }: { cases?: Case[] }) => {
   const lastUpdated = useMemo(() => {
@@ -18,7 +19,7 @@ const SiteFooter = ({ cases }: { cases?: Case[] }) => {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[2fr_1fr_1fr] lg:px-8">
         <div>
           <p className="flex items-center gap-2.5 text-lg font-bold font-narrow">
-            <img src="/logo.svg" alt="" className="h-7 w-7 rounded" />
+            <KenyaMark className="h-8 w-8 text-paper" dotStroke="#18223A" />
             PoliceBrutalityTracker
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/70">

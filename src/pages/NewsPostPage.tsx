@@ -81,7 +81,7 @@ const NewsPostPage = () => {
       "name": "PoliceBrutalityTracker",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://policebrutalitytracker.co.ke/logo.svg"
+        "url": "https://policebrutalitytracker.co.ke/icon-512.png"
       }
     },
     "datePublished": article.published_at || article.created_at,

@@ -14,7 +14,7 @@ const SEOHead = ({
   title = "PoliceBrutalityTracker - Police incident data from Kenya | Centralized and mapped",
   description = "Interactive platform visualizing police incident data from Kenya. Aggregated from human rights organizations, media reports, and citizen submissions. Public data, organized and visualized.",
   keywords = "police brutality, Kenya, justice, transparency, human rights, police misconduct, accountability, tracking, mapping, incidents, cases",
-  image = "https://policebrutalitytracker.co.ke/og-image.svg",
+  image = "https://policebrutalitytracker.co.ke/og-image.png",
   url = "https://policebrutalitytracker.co.ke",
   type = "website",
   structuredData

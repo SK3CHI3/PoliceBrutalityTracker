@@ -1,6 +1,6 @@
 // Service Worker for PoliceBrutalityTracker
 // Version updated: Increment this when deploying changes
-const CACHE_VERSION = 'v4.0.0';
+const CACHE_VERSION = 'v4.1.0';
 const CACHE_NAME = `pbt-${CACHE_VERSION}`;
 const CACHE_NAME_STATIC = `pbt-static-${CACHE_VERSION}`;
 const CACHE_NAME_DYNAMIC = `pbt-dynamic-${CACHE_VERSION}`;
@@ -9,12 +9,10 @@ const CACHE_NAME_DYNAMIC = `pbt-dynamic-${CACHE_VERSION}`;
 const STATIC_ASSETS = [
   '/manifest.json',
   '/favicon.svg',
-  '/favicon-16x16.svg',
-  '/favicon-32x32.svg',
-  '/logo.svg',
-  '/logo.png',
-  '/og-image.svg',
-  '/placeholder.svg'
+  '/favicon-32x32.png',
+  '/apple-touch-icon.png',
+  '/icon-192.png',
+  '/logo.svg'
 ];
 
 // Routes/pages - network-first strategy

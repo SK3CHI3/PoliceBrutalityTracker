@@ -62,7 +62,7 @@ const CasePage = () => {
       "name": "PoliceBrutalityTracker",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://policebrutalitytracker.co.ke/logo.svg"
+        "url": "https://policebrutalitytracker.co.ke/icon-512.png"
       }
     },
     "location": {

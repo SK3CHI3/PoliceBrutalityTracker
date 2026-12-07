@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, Eye, EyeOff, Lock, User } from 'lucide-react';
+import { Eye, EyeOff, Lock, User } from 'lucide-react';
+import KenyaMark from '@/components/KenyaMark';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/contexts/AuthContext';
@@ -70,8 +71,8 @@ const AdminLogin = () => {
         <div className="bg-black/30 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-red-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-              <Shield className="w-8 h-8 text-white" />
+            <div className="w-16 h-16 bg-[#18223A] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+              <KenyaMark className="w-11 h-11 text-[#EEF0EF]" dotStroke="#18223A" />
             </div>
             <h1 className="text-3xl font-bold text-white mb-2">Admin Access</h1>
             <p className="text-gray-300">PoliceBrutalityTracker Administrative Panel</p>

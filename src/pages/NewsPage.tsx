@@ -22,7 +22,7 @@ const NewsPage = () => {
     publisher: {
       '@type': 'Organization',
       name: 'PoliceBrutalityTracker',
-      logo: { '@type': 'ImageObject', url: 'https://policebrutalitytracker.co.ke/logo.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://policebrutalitytracker.co.ke/icon-512.png' },
     },
     hasPart:
       articles?.slice(0, 20).map((a) => ({

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import KenyaMark from '@/components/KenyaMark';
 import {
   Shield,
   Users,
@@ -131,8 +132,8 @@ const AdminDashboard = () => {
         <div className="px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center shadow-lg">
-                <Shield className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 bg-[#18223A] rounded-xl flex items-center justify-center shadow-lg">
+                <KenyaMark className="w-7 h-7 text-[#EEF0EF]" dotStroke="#18223A" />
               </div>
               <div>
                 <h1 className="text-xl font-bold tracking-tight">PBT Admin</h1>
