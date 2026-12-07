@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Case } from '@/types';
-import { isMemorialCase } from '@/lib/caseTypes';
+import { caseGroup, isMemorialCase } from '@/lib/caseTypes';
 
 interface HeroSectionProps {
   cases: Case[] | undefined;
@@ -11,14 +11,20 @@ interface HeroSectionProps {
 }
 
 const HeroSection = ({ cases, isLoading }: HeroSectionProps) => {
-  const { deaths, earliestYear } = useMemo(() => {
+  const { deaths, total, disappeared, earliestYear } = useMemo(() => {
     const deathCases = (cases || []).filter(isMemorialCase);
     let earliest: number | null = null;
     for (const c of deathCases) {
       const y = c.date ? parseInt(c.date.slice(0, 4), 10) : NaN;
       if (!isNaN(y) && (earliest === null || y < earliest)) earliest = y;
     }
-    return { deaths: deathCases.length, earliestYear: earliest };
+    const all = cases || [];
+    return {
+      deaths: deathCases.length,
+      total: all.length,
+      disappeared: all.filter((c) => caseGroup(c.type) === 'disappeared').length,
+      earliestYear: earliest,
+    };
   }, [cases]);
 
   return (
@@ -38,8 +44,14 @@ const HeroSection = ({ cases, isLoading }: HeroSectionProps) => {
             )}
           </h1>
           <p className="mt-6 max-w-2xl font-serif text-lg leading-relaxed text-ink-muted sm:text-xl">
-            {earliestYear ? `Our records go back to ${earliestYear}. ` : ''}Each case comes from reports by human rights
-            groups, the press or witnesses, and is mapped where it happened.
+            {!isLoading && total > 0 && (
+              <>
+                The record holds {total.toLocaleString()} cases in all: these deaths, plus{' '}
+                {disappeared.toLocaleString()} abductions and disappearances and other abuse.{' '}
+              </>
+            )}
+            {earliestYear ? `It goes back to ${earliestYear}. ` : ''}Each case comes from reports by human rights groups, the
+            press or witnesses, and is mapped where it happened.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

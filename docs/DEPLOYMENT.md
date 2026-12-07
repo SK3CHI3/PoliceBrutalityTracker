@@ -28,7 +28,7 @@ Add these in Netlify:
 ## Custom Domain
 
 1. Go to Site Settings > Domain Management
-2. Add custom domain: `policebrutalitytracker.co.ke`
+2. Add custom domain: `policebrutalitytracker.org`
 3. Configure DNS records (A record pointing to Netlify load balancer)
 4. Enable HTTPS (automatic with Netlify)
 

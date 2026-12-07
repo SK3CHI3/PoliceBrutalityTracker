@@ -152,7 +152,7 @@ npm run build
 
 - Check existing [GitHub Discussions](https://github.com/SK3CHI3/PoliceBrutalityTracker/discussions)
 - Open an issue with your question
-- Email: support@policebrutalitytracker.co.ke
+- Email: support@policebrutalitytracker.org
 
 ## Recognition
 

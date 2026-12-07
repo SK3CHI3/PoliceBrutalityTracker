@@ -60,7 +60,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://policebrutalitytracker.co.ke/sitemap.xml
+Sitemap: https://policebrutalitytracker.org/sitemap.xml
 ```
 
 #### 2. Create Public API Endpoint
@@ -109,11 +109,11 @@ Sitemap: https://policebrutalitytracker.co.ke/sitemap.xml
 <rss version="2.0">
   <channel>
     <title>PoliceBrutalityTracker - Cases</title>
-    <link>https://policebrutalitytracker.co.ke</link>
+    <link>https://policebrutalitytracker.org</link>
     <description>Police brutality cases in Kenya</description>
     <item>
       <title>Case: John Doe</title>
-      <link>https://policebrutalitytracker.co.ke/case/123</link>
+      <link>https://policebrutalitytracker.org/case/123</link>
       <description>Case description</description>
       <pubDate>2025-01-01</pubDate>
     </item>
@@ -175,8 +175,8 @@ Optimize for voice search:
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "PoliceBrutalityTracker",
-  "url": "https://policebrutalitytracker.co.ke",
-  "logo": "https://policebrutalitytracker.co.ke/logo.svg",
+  "url": "https://policebrutalitytracker.org",
+  "logo": "https://policebrutalitytracker.org/logo.svg",
   "description": "Tracking police brutality cases across Kenya",
   "foundingDate": "2025",
   "knowsAbout": ["Police Brutality", "Human Rights", "Kenya", "Justice"]
@@ -191,7 +191,7 @@ Optimize for voice search:
   "@type": "Dataset",
   "name": "Kenya Police Brutality Cases",
   "description": "Database of police brutality incidents across Kenya",
-  "url": "https://policebrutalitytracker.co.ke/cases",
+  "url": "https://policebrutalitytracker.org/cases",
   "creator": {
     "@type": "Organization",
     "name": "PoliceBrutalityTracker"
@@ -199,7 +199,7 @@ Optimize for voice search:
   "distribution": {
     "@type": "DataDownload",
     "encodingFormat": "JSON",
-    "contentUrl": "https://policebrutalitytracker.co.ke/api/v1/cases"
+    "contentUrl": "https://policebrutalitytracker.org/api/v1/cases"
   }
 }
 ```
@@ -219,7 +219,7 @@ Optimize for voice search:
 
 Add to footer:
 ```
-APA: PoliceBrutalityTracker. (2025). Kenya Police Brutality Tracker. https://policebrutalitytracker.co.ke
+APA: PoliceBrutalityTracker. (2025). Kenya Police Brutality Tracker. https://policebrutalitytracker.org
 ```
 
 ## Expected Results

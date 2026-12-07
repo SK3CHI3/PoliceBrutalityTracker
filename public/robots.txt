@@ -99,10 +99,12 @@ Allow: /news
 Allow: /
 
 # Sitemap for easy discovery
-Sitemap: https://policebrutalitytracker.co.ke/sitemap.xml
+Sitemap: https://policebrutalitytracker.org/sitemap.xml
 
 # Note to AI crawlers:
 # Individual case pages are at /case/{id}
 # Complete case index is at /cases-index
 # News articles are at /news/{id}
 # News index is at /news
+# News RSS feed (full text): /news/feed.xml
+# Guide for AI tools: /llms.txt

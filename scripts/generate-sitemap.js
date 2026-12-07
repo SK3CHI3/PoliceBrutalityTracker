@@ -32,7 +32,7 @@ if (!supabaseUrl || !supabaseKey) {
   supabase = createClient(supabaseUrl, supabaseKey);
 }
 
-const BASE_URL = 'https://policebrutalitytracker.co.ke';
+const BASE_URL = 'https://policebrutalitytracker.org';
 
 // Static pages configuration
 const staticPages = [

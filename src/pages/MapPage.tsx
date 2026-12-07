@@ -47,7 +47,7 @@ const MapPage = () => {
         title="Map of police brutality cases in Kenya | PoliceBrutalityTracker"
         description="Every documented police brutality case in Kenya on one map. Filter by county, type of incident and date."
         keywords="police brutality map, Kenya incidents, interactive map, case tracking, county data"
-        url="https://policebrutalitytracker.co.ke/map"
+        url="https://policebrutalitytracker.org/map"
       />
       <StructuredData cases={filteredCases} pageType="map" />
 

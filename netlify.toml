@@ -124,11 +124,3 @@
 [[forms]]
   name = "contact"
 
-# Edge functions for dynamic content
-[[edge_functions]]
-  function = "sitemap"
-  path = "/sitemap.xml"
-
-[[edge_functions]]
-  function = "robots"
-  path = "/robots.txt"

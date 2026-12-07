@@ -18,11 +18,11 @@ const NewsPage = () => {
     '@type': 'CollectionPage',
     name: 'PoliceBrutalityTracker News',
     description: 'News and analysis on police conduct in Kenya',
-    url: 'https://policebrutalitytracker.co.ke/news',
+    url: 'https://policebrutalitytracker.org/news',
     publisher: {
       '@type': 'Organization',
       name: 'PoliceBrutalityTracker',
-      logo: { '@type': 'ImageObject', url: 'https://policebrutalitytracker.co.ke/icon-512.png' },
+      logo: { '@type': 'ImageObject', url: 'https://policebrutalitytracker.org/icon-512.png' },
     },
     hasPart:
       articles?.slice(0, 20).map((a) => ({
@@ -30,7 +30,7 @@ const NewsPage = () => {
         headline: a.title,
         description: a.excerpt,
         datePublished: a.published_at || a.created_at,
-        url: `https://policebrutalitytracker.co.ke/news/${a.id}`,
+        url: `https://policebrutalitytracker.org/news/${a.id}`,
       })) || [],
   };
 
@@ -40,7 +40,7 @@ const NewsPage = () => {
         title="News and analysis | PoliceBrutalityTracker"
         description="News, reports and analysis on police killings, disappearances and abuse in Kenya."
         keywords="police brutality Kenya news, human rights news Kenya, police accountability"
-        url="https://policebrutalitytracker.co.ke/news"
+        url="https://policebrutalitytracker.org/news"
         structuredData={newsStructuredData}
       />
 

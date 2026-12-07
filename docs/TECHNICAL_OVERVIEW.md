@@ -127,7 +127,7 @@ CREATE TABLE news_articles (
 ```html
 <meta property="og:title" content="PoliceBrutalityTracker" />
 <meta property="og:description" content="Tracking police brutality across Kenya" />
-<meta property="og:image" content="https://policebrutalitytracker.co.ke/og-image.svg" />
+<meta property="og:image" content="https://policebrutalitytracker.org/og-image.svg" />
 ```
 
 ### Structured Data
@@ -137,7 +137,7 @@ CREATE TABLE news_articles (
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "PoliceBrutalityTracker",
-  "url": "https://policebrutalitytracker.co.ke"
+  "url": "https://policebrutalitytracker.org"
 }
 ```
 

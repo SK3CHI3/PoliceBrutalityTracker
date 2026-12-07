@@ -82,7 +82,7 @@ const CasesIndexPage = () => {
         title="All documented cases | PoliceBrutalityTracker"
         description={`A searchable list of ${cases?.length || 'all'} documented cases of police killings, disappearances and abuse across Kenya's 47 counties.`}
         keywords="police brutality cases, Kenya, case list, police killings, enforced disappearances"
-        url="https://policebrutalitytracker.co.ke/cases-index"
+        url="https://policebrutalitytracker.org/cases-index"
       />
 
       <div className="min-h-screen bg-paper text-ink">

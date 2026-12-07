@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "generate:sitemap": "node scripts/generate-sitemap.js",
-    "postbuild": "react-snap"
+    "postbuild": "react-snap && node scripts/prerender-news.js",
+    "prerender:news": "node scripts/prerender-news.js"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.4",

@@ -255,7 +255,7 @@ const MpvCard = ({ kicker, summary, onDownload, children, cardRef }: MpvCardProp
     {/* Export-only branding footer */}
     <div className="export-only" style={{ padding: '12px 24px', borderTop: '1px solid #D3D8DA', background: '#F8F9F8' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontSize: '12px', fontWeight: 700, color: '#18223A', fontFamily: 'Archivo, sans-serif' }}>policebrutalitytracker.co.ke</span>
+        <span style={{ fontSize: '12px', fontWeight: 700, color: '#18223A', fontFamily: 'Archivo, sans-serif' }}>policebrutalitytracker.org</span>
       </div>
     </div>
 
@@ -454,7 +454,7 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
               <MpvCard
                 kicker="Deaths this year"
                 cardRef={tollCardRef}
-                summary={`${tollHeadline} ${yearDeaths.length} people ${tollSuffix} ${year}. Every case documented at policebrutalitytracker.co.ke`}
+                summary={`${tollHeadline} ${yearDeaths.length} people ${tollSuffix} ${year}. Every case documented at policebrutalitytracker.org`}
                 onDownload={() => downloadCardAsPng(tollCardRef, `the-toll-kenya-${year}.png`)}
               >
                 <p className="text-2xl sm:text-[1.75rem] font-bold font-narrow text-ink leading-snug text-balance">
@@ -472,7 +472,7 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
               <MpvCard
                 kicker="Day by day"
                 cardRef={heatmapCardRef}
-                summary={`${daysHeadline} ${daysWithDeaths} ${daysSuffix} ${year} when police killed people in Kenya — see the day-by-day record at policebrutalitytracker.co.ke`}
+                summary={`${daysHeadline} ${daysWithDeaths} ${daysSuffix} ${year} when police killed people in Kenya — see the day-by-day record at policebrutalitytracker.org`}
                 onDownload={() => downloadCardAsPng(heatmapCardRef, `day-by-day-kenya-${year}.png`)}
               >
                 <p className="text-xl sm:text-2xl font-bold font-narrow text-ink leading-snug mb-6 text-balance">
@@ -559,7 +559,7 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
               <MpvCard
                 kicker="By population"
                 cardRef={perCapitaCardRef}
-                summary={`${topCounty ? `${topCounty.label} records the highest rate of police killings in Kenya: ${topCounty.rate} per 1 million residents.` : 'Police killings per 1 million residents by county.'} Data at policebrutalitytracker.co.ke`}
+                summary={`${topCounty ? `${topCounty.label} records the highest rate of police killings in Kenya: ${topCounty.rate} per 1 million residents.` : 'Police killings per 1 million residents by county.'} Data at policebrutalitytracker.org`}
                 onDownload={() => downloadCardAsPng(perCapitaCardRef, `killings-per-capita-kenya-${years[0]}-${currentYear}.png`)}
               >
                 <p className="text-xl sm:text-2xl font-bold font-narrow text-ink leading-snug mb-6 text-balance">
@@ -612,7 +612,7 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
               <MpvCard
                 kicker="Compared with last year"
                 cardRef={yearOnYearCardRef}
-                summary={`Police have killed ${yearDeaths.length} people in Kenya in ${year}, compared with ${prevComparison.prevSamePeriod} in the same period of ${prevComparison.prevYear}. Data at policebrutalitytracker.co.ke`}
+                summary={`Police have killed ${yearDeaths.length} people in Kenya in ${year}, compared with ${prevComparison.prevSamePeriod} in the same period of ${prevComparison.prevYear}. Data at policebrutalitytracker.org`}
                 onDownload={() => downloadCardAsPng(yearOnYearCardRef, `year-on-year-kenya-${year}.png`)}
               >
                 <p className="text-xl sm:text-2xl font-bold font-narrow text-ink leading-snug mb-6 text-balance">

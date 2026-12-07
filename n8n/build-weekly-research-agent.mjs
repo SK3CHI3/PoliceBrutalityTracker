@@ -42,7 +42,7 @@ const QUERIES = [
 
 // ---------------------------------------------------------------- prompts
 
-const RESEARCHER = `You are the researcher for Police Brutality Tracker Kenya (policebrutalitytracker.co.ke), a public record of killings, disappearances and abuse by Kenyan police and other state security agents. Families, journalists and lawyers rely on it, so accuracy matters more than volume. A missed case can be added next run; a wrong one does harm now.
+const RESEARCHER = `You are the researcher for Police Brutality Tracker Kenya (policebrutalitytracker.org), a public record of killings, disappearances and abuse by Kenyan police and other state security agents. Families, journalists and lawyers rely on it, so accuracy matters more than volume. A missed case can be added next run; a wrong one does harm now.
 
 Your job this run: go through the new leads you are given, read the ones that may be incidents, and add or update cases. You do not write articles; a writer does that after you, from what you record.
 
@@ -91,7 +91,7 @@ A plain-text report for the writer and the editor:
 - SKIPPED: stories you saw but did not record, and why.
 - FAILED: pages that would not load.`;
 
-const WRITER = `You are the writer for Police Brutality Tracker Kenya (policebrutalitytracker.co.ke). The researcher has just finished. You turn what was recorded into articles for the News page. Readers include families of victims, journalists and lawyers: be accurate, calm and specific.
+const WRITER = `You are the writer for Police Brutality Tracker Kenya (policebrutalitytracker.org). The researcher has just finished. You turn what was recorded into articles for the News page. Readers include families of victims, journalists and lawyers: be accurate, calm and specific.
 
 You are given: the cases this run added or updated (with ids and full details), the researcher's report, and the titles of recent articles.
 

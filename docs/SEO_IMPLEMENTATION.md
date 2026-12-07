@@ -44,8 +44,8 @@ Using `SEOHead.tsx` component:
 <SEOHead
   title="Case: John Doe - Nairobi"
   description="Police brutality case in Nairobi..."
-  image="https://policebrutalitytracker.co.ke/og-image.svg"
-  url="https://policebrutalitytracker.co.ke/case/123"
+  image="https://policebrutalitytracker.org/og-image.svg"
+  url="https://policebrutalitytracker.org/case/123"
 />
 ```
 
@@ -65,7 +65,7 @@ Allow: /
 Disallow: /admin
 Disallow: /sys-mgmt-portal
 
-Sitemap: https://policebrutalitytracker.co.ke/sitemap.xml
+Sitemap: https://policebrutalitytracker.org/sitemap.xml
 ```
 
 ## Performance Optimization

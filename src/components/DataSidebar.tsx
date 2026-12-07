@@ -70,6 +70,10 @@ const DataSidebar = ({ filters, onFiltersChange, filteredCasesCount, totalCasesC
     });
 
   const active = countActiveFilters(filters);
+  const shownDeaths = useMemo(
+    () => cases.filter((c) => c.type === 'death' && matchesFilters(c, filters)).length,
+    [cases, filters]
+  );
   const counties = kenyanCounties
     .filter((c) => c.toLowerCase().includes(countySearch.toLowerCase()))
     .sort(
@@ -86,6 +90,10 @@ const DataSidebar = ({ filters, onFiltersChange, filteredCasesCount, totalCasesC
         <p className="text-3xl font-bold tabular font-narrow leading-tight">
           {filteredCasesCount.toLocaleString()}
           <span className="text-base font-medium text-ink-muted"> of {totalCasesCount.toLocaleString()} cases</span>
+        </p>
+        <p className="mt-1 text-sm text-ink-muted">
+          including <span className="font-semibold text-death">{shownDeaths.toLocaleString()}</span>{' '}
+          {shownDeaths === 1 ? 'death' : 'deaths'}
         </p>
         {active > 0 && (
           <button

@@ -15,25 +15,25 @@ const StructuredData = ({ cases = [], pageType = 'home', currentCase }: Structur
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://policebrutalitytracker.co.ke"
+        "item": "https://policebrutalitytracker.org"
       },
       ...(pageType === 'map' ? [{
         "@type": "ListItem",
         "position": 2,
         "name": "Map View",
-        "item": "https://policebrutalitytracker.co.ke/map"
+        "item": "https://policebrutalitytracker.org/map"
       }] : []),
       ...(pageType === 'cases' ? [{
         "@type": "ListItem",
         "position": 2,
         "name": "All Cases",
-        "item": "https://policebrutalitytracker.co.ke/cases"
+        "item": "https://policebrutalitytracker.org/cases"
       }] : []),
       ...(currentCase ? [{
         "@type": "ListItem",
         "position": 3,
         "name": currentCase.victimName,
-        "item": `https://policebrutalitytracker.co.ke/cases/${currentCase.id}`
+        "item": `https://policebrutalitytracker.org/cases/${currentCase.id}`
       }] : [])
     ]
   });
@@ -43,7 +43,7 @@ const StructuredData = ({ cases = [], pageType = 'home', currentCase }: Structur
     "@type": "Dataset",
     "name": "Police Brutality Incidents in Kenya",
     "description": "Comprehensive dataset of police brutality incidents across Kenya with geographic and temporal data",
-    "url": "https://policebrutalitytracker.co.ke/cases",
+    "url": "https://policebrutalitytracker.org/cases",
     "keywords": ["police brutality", "Kenya", "human rights", "accountability", "transparency"],
     "spatialCoverage": {
       "@type": "Country",
@@ -58,7 +58,7 @@ const StructuredData = ({ cases = [], pageType = 'home', currentCase }: Structur
     "distribution": {
       "@type": "DataDownload",
       "encodingFormat": "application/json",
-      "contentUrl": "https://policebrutalitytracker.co.ke/api/cases"
+      "contentUrl": "https://policebrutalitytracker.org/api/cases"
     },
     "variableMeasured": [
       "Incident Date",
@@ -100,7 +100,7 @@ const StructuredData = ({ cases = [], pageType = 'home', currentCase }: Structur
       "@type": "Organization",
       "name": "PoliceBrutalityTracker Team"
     },
-    "url": `https://policebrutalitytracker.co.ke/cases/${caseItem.id}`
+    "url": `https://policebrutalitytracker.org/cases/${caseItem.id}`
   });
 
   const getWebSiteStructuredData = () => ({
@@ -108,24 +108,24 @@ const StructuredData = ({ cases = [], pageType = 'home', currentCase }: Structur
     "@type": "WebSite",
     "name": "PoliceBrutalityTracker - Police incident data from Kenya",
     "alternateName": "PoliceBrutalityTracker Kenya",
-    "url": "https://policebrutalitytracker.co.ke",
+    "url": "https://policebrutalitytracker.org",
     "description": "Interactive platform visualizing police incident data from Kenya. Aggregated from human rights organizations, media reports, and citizen submissions. Public data, organized and visualized.",
     "inLanguage": "en-KE",
     "isAccessibleForFree": true,
     "publisher": {
       "@type": "Organization",
       "name": "PoliceBrutalityTracker Team",
-      "url": "https://policebrutalitytracker.co.ke",
+      "url": "https://policebrutalitytracker.org",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://policebrutalitytracker.co.ke/icon-512.png",
+        "url": "https://policebrutalitytracker.org/icon-512.png",
         "width": 200,
         "height": 200
       }
     },
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://policebrutalitytracker.co.ke/cases?search={search_term_string}",
+      "target": "https://policebrutalitytracker.org/cases?search={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   });

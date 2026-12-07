@@ -29,6 +29,6 @@ PoliceBrutalityTracker/
 
 ## Quick Links
 
-- Live site: [policebrutalitytracker.co.ke](https://policebrutalitytracker.co.ke)
+- Live site: [policebrutalitytracker.org](https://policebrutalitytracker.org)
 - GitHub: [SK3CHI3/PoliceBrutalityTracker](https://github.com/SK3CHI3/PoliceBrutalityTracker)
 - Issues: [GitHub Issues](https://github.com/SK3CHI3/PoliceBrutalityTracker/issues)

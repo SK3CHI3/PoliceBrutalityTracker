@@ -62,7 +62,7 @@ const CasePage = () => {
       "name": "PoliceBrutalityTracker",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://policebrutalitytracker.co.ke/icon-512.png"
+        "url": "https://policebrutalitytracker.org/icon-512.png"
       }
     },
     "location": {
@@ -99,7 +99,7 @@ const CasePage = () => {
         title={`${name}: ${caseTypeLabel(caseData.type)} in ${caseData.county || 'Kenya'} | PoliceBrutalityTracker`}
         description={`${caseTypeLabel(caseData.type)} involving police in ${caseData.county || 'Kenya'}. ${(caseData.description || '').substring(0, 150)}`}
         keywords={`police brutality, ${caseData.county}, ${name}, Kenya, human rights, ${caseData.type}`}
-        url={`https://policebrutalitytracker.co.ke/case/${caseData.id}`}
+        url={`https://policebrutalitytracker.org/case/${caseData.id}`}
       />
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
 

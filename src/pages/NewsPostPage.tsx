@@ -81,16 +81,16 @@ const NewsPostPage = () => {
       "name": "PoliceBrutalityTracker",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://policebrutalitytracker.co.ke/icon-512.png"
+        "url": "https://policebrutalitytracker.org/icon-512.png"
       }
     },
     "datePublished": article.published_at || article.created_at,
     "dateModified": article.updated_at,
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://policebrutalitytracker.co.ke/news/${slug}`
+      "@id": `https://policebrutalitytracker.org/news/${slug}`
     },
-    "url": `https://policebrutalitytracker.co.ke/news/${slug}`,
+    "url": `https://policebrutalitytracker.org/news/${slug}`,
     "keywords": article.tags?.join(', ') || 'police brutality, Kenya, human rights',
     "articleSection": article.category || 'News',
     "wordCount": article.content?.split(/\s+/).length || 0,
@@ -101,9 +101,9 @@ const NewsPostPage = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://policebrutalitytracker.co.ke" },
-      { "@type": "ListItem", "position": 2, "name": "News", "item": "https://policebrutalitytracker.co.ke/news" },
-      { "@type": "ListItem", "position": 3, "name": article.title, "item": `https://policebrutalitytracker.co.ke/news/${slug}` }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://policebrutalitytracker.org" },
+      { "@type": "ListItem", "position": 2, "name": "News", "item": "https://policebrutalitytracker.org/news" },
+      { "@type": "ListItem", "position": 3, "name": article.title, "item": `https://policebrutalitytracker.org/news/${slug}` }
     ]
   };
 
@@ -113,7 +113,7 @@ const NewsPostPage = () => {
         title={`${article.title} | PoliceBrutalityTracker`}
         description={article.excerpt || article.content?.substring(0, 155) + '...'}
         keywords={article.tags?.join(', ') || `${article.category}, police brutality Kenya, human rights`}
-        url={`https://policebrutalitytracker.co.ke/news/${slug}`}
+        url={`https://policebrutalitytracker.org/news/${slug}`}
         type="article"
         structuredData={[articleStructuredData, breadcrumbData]}
       />

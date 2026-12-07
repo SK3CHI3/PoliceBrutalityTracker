@@ -4,7 +4,7 @@
 
 Mapping police incidents across Kenya's 47 counties. Real-time tracking, community reporting, transparent data.
 
-[**Visit Live Site →**](https://policebrutalitytracker.co.ke)
+[**Visit Live Site →**](https://policebrutalitytracker.org)
 
 ---
 
@@ -30,4 +30,4 @@ Everything you need:
 
 
 
-**policebrutalitytracker.co.ke** · [Issues](https://github.com/SK3CHI3/PoliceBrutalityTracker/issues) · [License](LICENSE)
+**policebrutalitytracker.org** · [Issues](https://github.com/SK3CHI3/PoliceBrutalityTracker/issues) · [License](LICENSE)

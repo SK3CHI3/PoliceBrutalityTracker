@@ -55,9 +55,11 @@ if ('serviceWorker' in navigator) {
 
 const rootElement = document.getElementById("root")!;
 
-// Use hydration if the content is already rendered by react-snap
-// Suppress hydration warnings for known mismatches (browser APIs, timestamps, etc.)
-if (rootElement.hasChildNodes()) {
+// Static HTML written for crawlers (scripts/prerender-news.js) is replaced, not hydrated.
+// Otherwise hydrate what react-snap rendered, recovering from known mismatches.
+if (rootElement.dataset.static) {
+  createRoot(rootElement).render(<App />);
+} else if (rootElement.hasChildNodes()) {
   hydrateRoot(rootElement, <App />, {
     onRecoverableError: (error) => {
       // Log hydration errors but don't crash the app

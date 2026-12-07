@@ -55,7 +55,7 @@ const Home = () => {
         title="PoliceBrutalityTracker: documented police killings and abuse in Kenya"
         description="Every documented case of police killings, disappearances and abuse in Kenya, mapped and searchable. Compiled from human rights groups, the press and witnesses."
         keywords="police brutality, Kenya, police killings, enforced disappearances, human rights, map, cases"
-        url="https://policebrutalitytracker.co.ke"
+        url="https://policebrutalitytracker.org"
       />
       <StructuredData cases={cases || []} pageType="home" />
 

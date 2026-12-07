@@ -182,7 +182,7 @@ Service worker listens for `CLEAR_CACHE` message. Utility available at `/clear-c
 For users experiencing caching issues:
 
 ```
-https://policebrutalitytracker.co.ke/clear-cache.js
+https://policebrutalitytracker.org/clear-cache.js
 ```
 
 This will:
