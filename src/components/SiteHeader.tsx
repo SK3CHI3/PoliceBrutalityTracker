@@ -1,10 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Menu, X } from 'lucide-react';
-import { fetchCases } from '@/lib/api';
-import { Case } from '@/types';
-import { displayName, formatCaseDate, formatPlace, hasRealName, isMemorialCase } from '@/lib/caseTypes';
+import { supabase } from '@/lib/supabase';
+import { formatCaseDate, formatPlace, hasRealName } from '@/lib/caseTypes';
 
 const SubmitCaseModal = lazy(() => import('@/components/SubmitCaseModal'));
 
@@ -30,20 +29,40 @@ export function KenyaMark({ className = '' }: { className?: string }) {
   );
 }
 
-/**
- * The most recent death on record, read only from data a page has already
- * loaded. The header never triggers the (large) cases download on its own.
- */
-function useLatestDeath(): Case | null {
-  const { data } = useQuery({ queryKey: ['cases'], queryFn: fetchCases, enabled: false });
-  return useMemo(() => {
-    let latest: Case | null = null;
-    for (const c of data || []) {
-      if (!isMemorialCase(c) || !hasRealName(c.victimName) || !c.date) continue;
-      if (!latest || c.date > (latest.date as string)) latest = c;
-    }
-    return latest;
-  }, [data]);
+interface LatestDeath {
+  id: string;
+  name: string;
+  county: string | null;
+  date: string;
+}
+
+/** The most recent death on record: one small row, fetched by the header itself and kept fresh. */
+function useLatestDeath(): LatestDeath | null {
+  const { data } = useQuery({
+    queryKey: ['latestDeath'],
+    queryFn: async (): Promise<LatestDeath | null> => {
+      const { data, error } = await supabase
+        .from('cases')
+        .select('id, victim_name, county, incident_date')
+        .eq('case_type', 'death')
+        .not('incident_date', 'is', null)
+        .order('incident_date', { ascending: false })
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      if (!data) return null;
+      return {
+        id: data.id,
+        name: hasRealName(data.victim_name) ? data.victim_name.trim() : 'Name not published',
+        county: data.county,
+        date: data.incident_date,
+      };
+    },
+    staleTime: 2 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
+  });
+  return data ?? null;
 }
 
 interface SiteHeaderProps {
@@ -150,7 +169,7 @@ const SiteHeader = ({ variant = 'page', extra }: SiteHeaderProps) => {
                 <span className="min-w-0 leading-tight">
                   <span className="block text-xs text-ink-muted">Most recent death recorded</span>
                   <span className="block truncate text-sm font-semibold text-ink group-hover:underline underline-offset-2">
-                    {displayName(latest.victimName)}, {formatPlace(null, latest.county)}
+                    {latest.name}, {formatPlace(null, latest.county)}
                   </span>
                   <span className="sr-only">, {formatCaseDate(latest.date)}</span>
                 </span>
@@ -217,7 +236,7 @@ const SiteHeader = ({ variant = 'page', extra }: SiteHeaderProps) => {
                 <span className="leading-snug">
                   <span className="block text-xs text-ink-muted">Most recent death recorded</span>
                   <span className="block font-semibold text-ink">
-                    {displayName(latest.victimName)}, {formatPlace(null, latest.county)}
+                    {latest.name}, {formatPlace(null, latest.county)}
                   </span>
                   <span className="block text-sm text-ink-muted">{formatCaseDate(latest.date)}</span>
                 </span>
