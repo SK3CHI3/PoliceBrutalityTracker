@@ -1,31 +1,11 @@
-
 import { useState } from 'react';
-import { X, Upload, Plus, Trash2, Loader2, MapPin, Calendar as CalendarIcon, Clock, Eye, EyeOff } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Calendar } from '@/components/ui/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import * as Dialog from '@radix-ui/react-dialog';
+import { Loader2, MapPin, Plus, Trash2, X } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
-import { useToast } from '@/hooks/use-toast';
-import { format } from 'date-fns';
-import { cn } from '@/lib/utils';
 import { SubmitCaseData } from '@/types';
 import { useSubmitCase } from '@/hooks/useCases';
 import LocationPickerModal from '@/components/LocationPickerModal';
-
-// Case types for the form
-const caseTypes = [
-  { value: 'death', label: 'Death' },
-  { value: 'assault', label: 'Physical Assault' },
-  { value: 'harassment', label: 'Harassment' },
-  { value: 'unlawful_arrest', label: 'Unlawful Arrest' },
-  { value: 'abduction', label: 'Abduction' },
-  { value: 'other', label: 'Other' }
-];
+import { CASE_GROUPS, CASE_TYPES, CASE_TYPE_ORDER } from '@/lib/caseTypes';
 
 interface LocationData {
   latitude: number;
@@ -38,654 +18,472 @@ interface SubmitCaseModalProps {
   onClose: () => void;
 }
 
+type FieldErrors = Partial<Record<'victimName' | 'date' | 'type' | 'location' | 'description' | 'reporterContact', string>>;
+
+const field =
+  'w-full rounded border border-input bg-card px-3 text-[15px] text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none aria-[invalid=true]:border-death';
+const label = 'mb-1.5 block text-sm font-semibold text-ink';
+const hint = 'mt-1 text-sm text-ink-muted';
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="mt-1 text-sm font-medium text-death">
+      {message}
+    </p>
+  );
+}
+
+function ListInput({
+  id,
+  items,
+  onChange,
+  placeholder,
+  addLabel,
+}: {
+  id: string;
+  items: string[];
+  onChange: (items: string[]) => void;
+  placeholder: string;
+  addLabel: string;
+}) {
+  const [draft, setDraft] = useState('');
+  const add = () => {
+    const v = draft.trim();
+    if (!v) return;
+    onChange([...items, v]);
+    setDraft('');
+  };
+  return (
+    <div>
+      {items.length > 0 && (
+        <ul className="mb-2 divide-y divide-line rounded border border-line bg-card">
+          {items.map((item, i) => (
+            <li key={`${item}-${i}`} className="flex items-center justify-between gap-2 px-3 py-2 text-[15px]">
+              <span className="min-w-0 truncate">{item}</span>
+              <button
+                type="button"
+                onClick={() => onChange(items.filter((_, j) => j !== i))}
+                aria-label={`Remove ${item}`}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-secondary hover:text-ink"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex gap-2">
+        <input
+          id={id}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              add();
+            }
+          }}
+          placeholder={placeholder}
+          className={`${field} h-10`}
+        />
+        <button
+          type="button"
+          onClick={add}
+          disabled={!draft.trim()}
+          className="inline-flex h-10 shrink-0 items-center gap-1 rounded border border-ink/25 bg-card px-3 text-sm font-semibold hover:border-ink disabled:opacity-40"
+        >
+          <Plus className="h-4 w-4" />
+          {addLabel}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="border-t border-line pt-6">
+      <legend className="sr-only">{title}</legend>
+      <h3 className="text-lg font-bold font-narrow" aria-hidden="true">
+        {title}
+      </h3>
+      {description && <p className="mt-1 text-sm text-ink-muted">{description}</p>}
+      <div className="mt-4 space-y-5">{children}</div>
+    </fieldset>
+  );
+}
+
 const SubmitCaseModal = ({ onClose }: SubmitCaseModalProps) => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState<Partial<SubmitCaseData>>({
-    videoLinks: []
-  });
-  const [newVideoLink, setNewVideoLink] = useState('');
-  const [selectedLocation, setSelectedLocation] = useState<LocationData | null>(null);
-  const [isLocationPickerOpen, setIsLocationPickerOpen] = useState(false);
+  const [form, setForm] = useState<Partial<SubmitCaseData>>({ videoLinks: [], officerNames: [], witnesses: [] });
+  const [location, setLocation] = useState<LocationData | null>(null);
+  const [pickingLocation, setPickingLocation] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const submit = useSubmitCase();
 
-  // Use hooks for API calls
-  const submitCaseMutation = useSubmitCase();
+  const set = <K extends keyof SubmitCaseData>(key: K, value: SubmitCaseData[K] | undefined) =>
+    setForm((f) => ({ ...f, [key]: value }));
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const validate = (): FieldErrors => {
+    const e: FieldErrors = {};
+    if (!form.victimName?.trim()) e.victimName = "Enter the person's name, or write “Unknown”.";
+    if (!form.date) e.date = 'Enter the date it happened. An approximate date is fine.';
+    if (!form.type) e.type = 'Choose what happened.';
+    if (!location) e.location = 'Choose where it happened.';
+    if (!form.description?.trim()) e.description = 'Describe what happened.';
+    if (form.wantsUpdates && !form.reporterContact?.trim()) e.reporterContact = 'Add a phone number or email, or untick updates.';
+    return e;
+  };
 
-    // Basic validation - only require essential case information
-    if (!formData.victimName || !formData.date || !selectedLocation ||
-        !formData.type || !formData.description) {
-      toast({
-        title: "Incomplete Information",
-        description: "Please fill in all required fields including location.",
-        variant: "destructive",
-      });
+  const handleSubmit = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    const e = validate();
+    setErrors(e);
+    const firstError = Object.keys(e)[0];
+    if (firstError) {
+      document.getElementById(firstError === 'location' ? 'location-button' : firstError)?.focus();
       return;
     }
-
-    // If wants updates, require contact info
-    if (formData.wantsUpdates && !formData.reporterContact) {
-      toast({
-        title: "Contact Information Required",
-        description: "To receive updates, please provide your contact information.",
-        variant: "destructive",
-      });
-      return;
-    }
-
     try {
-      // Combine form data with location data
-      const submitData: SubmitCaseData = {
-        ...formData as SubmitCaseData,
-        location: selectedLocation.location,
-        county: selectedLocation.county,
-        latitude: selectedLocation.latitude,
-        longitude: selectedLocation.longitude,
-        // Always set as anonymous since we don't collect names
+      await submit.mutateAsync({
+        ...(form as SubmitCaseData),
+        location: location!.location,
+        county: location!.county,
+        latitude: location!.latitude,
+        longitude: location!.longitude,
         isAnonymous: true,
-      };
-
-      await submitCaseMutation.mutateAsync(submitData);
-      onClose();
-    } catch (error) {
-      // Error is handled by the mutation hook
-      console.error('Error submitting case:', error);
-    }
-  };
-
-  const addVideoLink = () => {
-    if (newVideoLink.trim()) {
-      setFormData({
-        ...formData,
-        videoLinks: [...(formData.videoLinks || []), newVideoLink.trim()]
       });
-      setNewVideoLink('');
+      onClose();
+    } catch {
+      // The mutation hook shows the error toast
     }
   };
 
-  const removeVideoLink = (index: number) => {
-    const updatedLinks = (formData.videoLinks || []).filter((_, i) => i !== index);
-    setFormData({ ...formData, videoLinks: updatedLinks });
-  };
+  const err = (k: keyof FieldErrors) =>
+    errors[k] ? { 'aria-invalid': true as const, 'aria-describedby': `${k}-error` } : {};
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (files) {
-      const fileArray = Array.from(files);
-      setFormData({ ...formData, photos: fileArray });
-    }
-  };
+  if (pickingLocation) {
+    return (
+      <LocationPickerModal
+        onClose={() => setPickingLocation(false)}
+        initialLocation={location || undefined}
+        onLocationSelect={(loc) => {
+          setLocation(loc);
+          setErrors((e) => ({ ...e, location: undefined }));
+          setPickingLocation(false);
+        }}
+      />
+    );
+  }
 
-  const removePhoto = (index: number) => {
-    const updatedPhotos = (formData.photos || []).filter((_, i) => i !== index);
-    setFormData({ ...formData, photos: updatedPhotos });
-  };
+  const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm">
-      <Card className="w-full max-w-2xl mx-4 sm:mx-0 max-h-[90vh] overflow-y-auto slide-up">
-        <CardHeader className="sticky top-0 bg-card border-b border-border">
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-lg">Submit New Case</CardTitle>
-            <Button variant="ghost" size="sm" onClick={onClose}>
-              <X className="w-4 h-4" />
-            </Button>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            All submissions are reviewed before being published. Please provide accurate information.
-          </p>
-        </CardHeader>
-
-        <CardContent className="p-4">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Victim Information */}
-            <div className="space-y-4">
-              <h3 className="font-medium text-sm uppercase tracking-wide text-muted-foreground">
-                Victim Information
-              </h3>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="sm:col-span-2">
-                  <Label htmlFor="victimName">Full Name *</Label>
-                  <Input
-                    id="victimName"
-                    value={formData.victimName || ''}
-                    onChange={(e) => setFormData({ ...formData, victimName: e.target.value })}
-                    placeholder="Enter victim's full name"
-                    required
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="age">Age</Label>
-                  <Input
-                    id="age"
-                    type="number"
-                    value={formData.age || ''}
-                    onChange={(e) => setFormData({ ...formData, age: parseInt(e.target.value) || undefined })}
-                    placeholder="Age"
-                  />
-                </div>
-              </div>
+    <Dialog.Root open onOpenChange={(open) => !open && !submit.isPending && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/50" />
+        <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 flex max-h-[94dvh] flex-col overflow-hidden rounded-t-lg bg-paper text-ink shadow-2xl focus:outline-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[92vh] sm:w-[min(42rem,calc(100vw-3rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg">
+          <div className="flex items-start justify-between gap-4 border-b border-line bg-card px-5 py-4 sm:px-7">
+            <div>
+              <Dialog.Title className="text-2xl font-bold font-narrow">Report a case</Dialog.Title>
+              <Dialog.Description className="mt-1 text-sm text-ink-muted">
+                Reports are anonymous. We review each one before it's published.
+              </Dialog.Description>
             </div>
+            <Dialog.Close
+              aria-label="Close"
+              className="-mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-secondary hover:text-ink"
+            >
+              <X className="h-5 w-5" />
+            </Dialog.Close>
+          </div>
 
-            {/* Incident Details */}
-            <div className="space-y-4">
-              <h3 className="font-medium text-sm uppercase tracking-wide text-muted-foreground">
-                Incident Details
-              </h3>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <Label>Date of Incident *</Label>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full justify-start text-left font-normal",
-                          !formData.date && "text-muted-foreground"
-                        )}
-                      >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
-                        {formData.date ? format(new Date(formData.date), "PPP") : "Select date"}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={formData.date ? new Date(formData.date) : undefined}
-                        onSelect={(date) => {
-                          if (date) {
-                            setFormData({ ...formData, date: format(date, "yyyy-MM-dd") });
-                          }
-                        }}
-                        disabled={(date) =>
-                          date > new Date() || date < new Date("1900-01-01")
-                        }
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
+          <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
+            <div className="modal-scroll custom-scrollbar flex-1 space-y-8 overflow-y-auto px-5 pb-8 pt-6 sm:px-7">
+              <Section title="The person affected">
+                <div className="grid gap-5 sm:grid-cols-[1fr_7rem]">
+                  <div>
+                    <label htmlFor="victimName" className={label}>
+                      Name
+                    </label>
+                    <input
+                      id="victimName"
+                      value={form.victimName || ''}
+                      onChange={(e) => set('victimName', e.target.value)}
+                      className={`${field} h-10`}
+                      autoComplete="off"
+                      {...err('victimName')}
+                    />
+                    <FieldError id="victimName-error" message={errors.victimName} />
+                  </div>
+                  <div>
+                    <label htmlFor="age" className={label}>
+                      Age <span className="font-normal text-ink-muted">(optional)</span>
+                    </label>
+                    <input
+                      id="age"
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={120}
+                      value={form.age ?? ''}
+                      onChange={(e) => set('age', parseInt(e.target.value) || undefined)}
+                      className={`${field} h-10`}
+                    />
+                  </div>
                 </div>
+              </Section>
+
+              <Section title="What happened">
                 <div>
-                  <Label htmlFor="time">Time of Incident</Label>
-                  <div className="relative">
-                    <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
+                  <span id="type-label" className={label}>
+                    Type of incident
+                  </span>
+                  <div
+                    role="radiogroup"
+                    aria-labelledby="type-label"
+                    aria-describedby={errors.type ? 'type-error' : undefined}
+                    className="grid gap-2 sm:grid-cols-2"
+                  >
+                    {CASE_TYPE_ORDER.map((t, i) => {
+                      const checked = form.type === t;
+                      return (
+                        <label
+                          key={t}
+                          className={`flex cursor-pointer items-center gap-2.5 rounded border px-3 py-2.5 text-[15px] ${
+                            checked ? 'border-ink bg-card ring-1 ring-ink' : 'border-input bg-card hover:border-ink/50'
+                          }`}
+                        >
+                          <input
+                            id={i === 0 ? 'type' : undefined}
+                            type="radio"
+                            name="type"
+                            value={t}
+                            checked={checked}
+                            onChange={() => set('type', t)}
+                            className="h-4 w-4 accent-[#18223A]"
+                          />
+                          <span
+                            className="h-2.5 w-2.5 rounded-full"
+                            style={{ background: CASE_GROUPS[CASE_TYPES[t].group].color }}
+                            aria-hidden="true"
+                          />
+                          {CASE_TYPES[t].label}
+                        </label>
+                      );
+                    })}
+                  </div>
+                  <FieldError id="type-error" message={errors.type} />
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="date" className={label}>
+                      Date
+                    </label>
+                    <input
+                      id="date"
+                      type="date"
+                      max={today}
+                      value={form.date || ''}
+                      onChange={(e) => set('date', e.target.value)}
+                      className={`${field} h-10`}
+                      {...err('date')}
+                    />
+                    <FieldError id="date-error" message={errors.date} />
+                  </div>
+                  <div>
+                    <label htmlFor="time" className={label}>
+                      Time <span className="font-normal text-ink-muted">(optional)</span>
+                    </label>
+                    <input
                       id="time"
                       type="time"
-                      value={formData.time || ''}
-                      onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                      placeholder="HH:MM"
-                      className="pl-10"
+                      value={form.time || ''}
+                      onChange={(e) => set('time', e.target.value)}
+                      className={`${field} h-10`}
                     />
                   </div>
                 </div>
-                <div>
-                  <Label htmlFor="type">Case Type *</Label>
-                  <Select onValueChange={(value) => setFormData({ ...formData, type: value as any })}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select case type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {caseTypes.map((type) => (
-                        <SelectItem key={type.value} value={type.value}>
-                          {type.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
 
-              <div>
-                <Label>Incident Location *</Label>
-                <div className="mt-2">
-                  {selectedLocation ? (
-                    <div className="p-4 border border-green-200 bg-green-50 rounded-lg">
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-start space-x-3">
-                          <MapPin className="w-5 h-5 text-green-600 mt-0.5" />
-                          <div>
-                            <p className="font-medium text-green-900">{selectedLocation.location}</p>
-                            <p className="text-sm text-green-700">{selectedLocation.county} County</p>
-                            <p className="text-xs text-green-600 mt-1">
-                              {selectedLocation.latitude.toFixed(6)}, {selectedLocation.longitude.toFixed(6)}
-                            </p>
-                          </div>
-                        </div>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setIsLocationPickerOpen(true)}
-                          className="text-green-700 border-green-300 hover:bg-green-100"
-                        >
-                          Change
-                        </Button>
+                <div>
+                  <span className={label}>Place</span>
+                  {location ? (
+                    <div className="flex items-center justify-between gap-3 rounded border border-line bg-card px-3 py-2.5">
+                      <div className="min-w-0">
+                        <p className="truncate font-medium">{location.location}</p>
+                        <p className="text-sm text-ink-muted">{location.county} County</p>
                       </div>
+                      <button
+                        id="location-button"
+                        type="button"
+                        onClick={() => setPickingLocation(true)}
+                        className="shrink-0 text-sm font-semibold underline underline-offset-4 hover:no-underline"
+                      >
+                        Change
+                      </button>
                     </div>
                   ) : (
-                    <Button
+                    <button
+                      id="location-button"
                       type="button"
-                      variant="outline"
-                      onClick={() => setIsLocationPickerOpen(true)}
-                      className="w-full h-12 border-dashed border-2 border-gray-300 hover:border-red-400 hover:bg-red-50 transition-colors"
+                      onClick={() => setPickingLocation(true)}
+                      aria-describedby={errors.location ? 'location-error' : undefined}
+                      className={`flex h-12 w-full items-center justify-center gap-2 rounded border border-dashed bg-card text-[15px] font-semibold hover:border-ink ${
+                        errors.location ? 'border-death' : 'border-ink/40'
+                      }`}
                     >
-                      <MapPin className="w-5 h-5 mr-2 text-gray-500" />
-                      <span className="text-gray-700">Click to select location on map</span>
-                    </Button>
+                      <MapPin className="h-4 w-4" />
+                      Choose on a map
+                    </button>
                   )}
+                  <FieldError id="location-error" message={errors.location} />
                 </div>
-              </div>
 
-              <div>
-                <Label htmlFor="description">Detailed Description *</Label>
-                <Textarea
-                  id="description"
-                  value={formData.description || ''}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Provide a detailed description of what happened..."
-                  rows={4}
-                  required
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="justiceServed">Justice Status</Label>
-                <Select onValueChange={(value) => setFormData({ ...formData, justiceServed: value === 'true' ? true : value === 'false' ? false : undefined })}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Has justice been served?" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="true">Justice Served</SelectItem>
-                    <SelectItem value="false">Justice Not Served</SelectItem>
-                    <SelectItem value="pending">Status Unknown/Pending</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            {/* Officers and Witnesses */}
-            <div className="space-y-4">
-              <h3 className="font-medium text-sm uppercase tracking-wide text-muted-foreground">
-                Officers & Witnesses (Optional)
-              </h3>
-
-              <div>
-                <Label>Police Officers Involved</Label>
-                <div className="space-y-2">
-                  {formData.officerNames?.map((officer, index) => (
-                    <div key={index} className="flex items-center space-x-2">
-                      <Input value={officer} readOnly className="flex-1" />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          const newOfficers = [...(formData.officerNames || [])];
-                          newOfficers.splice(index, 1);
-                          setFormData({ ...formData, officerNames: newOfficers });
-                        }}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  ))}
-                  <div className="flex items-center space-x-2">
-                    <Input
-                      value={formData.newOfficerName || ''}
-                      onChange={(e) => setFormData({ ...formData, newOfficerName: e.target.value })}
-                      placeholder="Enter officer name"
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        if (formData.newOfficerName?.trim()) {
-                          setFormData({
-                            ...formData,
-                            officerNames: [...(formData.officerNames || []), formData.newOfficerName.trim()],
-                            newOfficerName: ''
-                          });
-                        }
-                      }}
-                      disabled={!formData.newOfficerName?.trim()}
-                    >
-                      <Plus className="w-4 h-4" />
-                    </Button>
-                  </div>
+                <div>
+                  <label htmlFor="description" className={label}>
+                    Description
+                  </label>
+                  <textarea
+                    id="description"
+                    rows={5}
+                    value={form.description || ''}
+                    onChange={(e) => set('description', e.target.value)}
+                    className={`${field} py-2 font-serif text-base leading-relaxed`}
+                    {...err('description')}
+                  />
+                  <p className={hint}>What happened, who was involved, and what happened afterwards, as far as you know.</p>
+                  <FieldError id="description-error" message={errors.description} />
                 </div>
-              </div>
 
-              <div>
-                <Label>Witnesses</Label>
-                <div className="space-y-2">
-                  {formData.witnesses?.map((witness, index) => (
-                    <div key={index} className="flex items-center space-x-2">
-                      <Input value={witness} readOnly className="flex-1" />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          const newWitnesses = [...(formData.witnesses || [])];
-                          newWitnesses.splice(index, 1);
-                          setFormData({ ...formData, witnesses: newWitnesses });
-                        }}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  ))}
-                  <div className="flex items-center space-x-2">
-                    <Input
-                      value={formData.newWitnessName || ''}
-                      onChange={(e) => setFormData({ ...formData, newWitnessName: e.target.value })}
-                      placeholder="Enter witness name"
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        if (formData.newWitnessName?.trim()) {
-                          setFormData({
-                            ...formData,
-                            witnesses: [...(formData.witnesses || []), formData.newWitnessName.trim()],
-                            newWitnessName: ''
-                          });
-                        }
-                      }}
-                      disabled={!formData.newWitnessName?.trim()}
-                    >
-                      <Plus className="w-4 h-4" />
-                    </Button>
-                  </div>
+                <div>
+                  <label htmlFor="justice" className={label}>
+                    Has anyone been held to account? <span className="font-normal text-ink-muted">(optional)</span>
+                  </label>
+                  <select
+                    id="justice"
+                    value={form.justiceServed === undefined ? '' : String(form.justiceServed)}
+                    onChange={(e) => set('justiceServed', e.target.value === '' ? undefined : e.target.value === 'true')}
+                    className={`${field} h-10`}
+                  >
+                    <option value="">I don't know</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                  </select>
                 </div>
-              </div>
+              </Section>
 
-              <div>
-                <Label htmlFor="justiceServed">Justice Status</Label>
-                <Select onValueChange={(value) => setFormData({ ...formData, justiceServed: value === 'true' ? true : value === 'false' ? false : undefined })}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Has justice been served?" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="true">Justice Served</SelectItem>
-                    <SelectItem value="false">Justice Not Served</SelectItem>
-                    <SelectItem value="pending">Status Unknown/Pending</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            {/* Officers and Witnesses */}
-            <div className="space-y-4">
-              <h3 className="font-medium text-sm uppercase tracking-wide text-muted-foreground">
-                Officers & Witnesses
-              </h3>
-
-              <div>
-                <Label>Police Officers Involved</Label>
-                <div className="space-y-2">
-                  {formData.officerNames?.map((officer, index) => (
-                    <div key={index} className="flex items-center space-x-2">
-                      <Input value={officer} readOnly className="flex-1" />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          const newOfficers = [...(formData.officerNames || [])];
-                          newOfficers.splice(index, 1);
-                          setFormData({ ...formData, officerNames: newOfficers });
-                        }}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  ))}
-                  <div className="flex items-center space-x-2">
-                    <Input
-                      value={formData.newOfficerName || ''}
-                      onChange={(e) => setFormData({ ...formData, newOfficerName: e.target.value })}
-                      placeholder="Enter officer name (rank, name, badge number)"
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        if (formData.newOfficerName?.trim()) {
-                          setFormData({
-                            ...formData,
-                            officerNames: [...(formData.officerNames || []), formData.newOfficerName.trim()],
-                            newOfficerName: ''
-                          });
-                        }
-                      }}
-                      disabled={!formData.newOfficerName?.trim()}
-                    >
-                      <Plus className="w-4 h-4" />
-                    </Button>
-                  </div>
+              <Section title="People and evidence" description="All optional. Add what you know.">
+                <div>
+                  <label htmlFor="officer-input" className={label}>
+                    Officers involved
+                  </label>
+                  <ListInput
+                    id="officer-input"
+                    items={form.officerNames || []}
+                    onChange={(v) => set('officerNames', v)}
+                    placeholder="Name, rank or badge number"
+                    addLabel="Add"
+                  />
                 </div>
-              </div>
-
-              <div>
-                <Label>Witnesses</Label>
-                <div className="space-y-2">
-                  {formData.witnesses?.map((witness, index) => (
-                    <div key={index} className="flex items-center space-x-2">
-                      <Input value={witness} readOnly className="flex-1" />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          const newWitnesses = [...(formData.witnesses || [])];
-                          newWitnesses.splice(index, 1);
-                          setFormData({ ...formData, witnesses: newWitnesses });
-                        }}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  ))}
-                  <div className="flex items-center space-x-2">
-                    <Input
-                      value={formData.newWitnessName || ''}
-                      onChange={(e) => setFormData({ ...formData, newWitnessName: e.target.value })}
-                      placeholder="Enter witness name"
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        if (formData.newWitnessName?.trim()) {
-                          setFormData({
-                            ...formData,
-                            witnesses: [...(formData.witnesses || []), formData.newWitnessName.trim()],
-                            newWitnessName: ''
-                          });
-                        }
-                      }}
-                      disabled={!formData.newWitnessName?.trim()}
-                    >
-                      <Plus className="w-4 h-4" />
-                    </Button>
-                  </div>
+                <div>
+                  <label htmlFor="witness-input" className={label}>
+                    Witnesses
+                  </label>
+                  <ListInput
+                    id="witness-input"
+                    items={form.witnesses || []}
+                    onChange={(v) => set('witnesses', v)}
+                    placeholder="Name of a witness"
+                    addLabel="Add"
+                  />
                 </div>
-              </div>
-            </div>
-
-            {/* Evidence */}
-            <div className="space-y-4">
-              <h3 className="font-medium text-sm uppercase tracking-wide text-muted-foreground">
-                Evidence (Optional)
-              </h3>
-              
-              <div>
-                <Label htmlFor="photos">Photos</Label>
-                <div className="mt-2 border-2 border-dashed border-border rounded-lg p-6 text-center">
-                  <Upload className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
-                  <p className="text-sm text-muted-foreground">
-                    Click to upload photos or drag and drop
-                  </p>
+                <div>
+                  <label htmlFor="video-input" className={label}>
+                    Links to videos or reports
+                  </label>
+                  <ListInput
+                    id="video-input"
+                    items={form.videoLinks || []}
+                    onChange={(v) => set('videoLinks', v)}
+                    placeholder="https://"
+                    addLabel="Add"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="photos" className={label}>
+                    Photos
+                  </label>
                   <input
+                    id="photos"
                     type="file"
                     accept="image/*"
                     multiple
-                    className="hidden"
-                    id="photo-upload"
-                    onChange={handlePhotoUpload}
+                    onChange={(e) => set('photos', e.target.files ? Array.from(e.target.files) : [])}
+                    className="block w-full text-sm text-ink-muted file:mr-3 file:h-10 file:rounded file:border file:border-ink/25 file:bg-card file:px-3 file:text-sm file:font-semibold file:text-ink hover:file:border-ink"
                   />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="mt-2"
-                    onClick={() => document.getElementById('photo-upload')?.click()}
-                  >
-                    Choose Files
-                  </Button>
-                </div>
-
-                {/* Show selected photos */}
-                {formData.photos && formData.photos.length > 0 && (
-                  <div className="mt-3 space-y-2">
-                    <p className="text-sm font-medium">Selected Photos:</p>
-                    {formData.photos.map((photo, index) => (
-                      <div key={index} className="flex items-center justify-between bg-muted p-2 rounded">
-                        <span className="text-sm truncate">{photo.name}</span>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => removePhoto(index)}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <Label>Video Links</Label>
-                <div className="space-y-2">
-                  {formData.videoLinks?.map((link, index) => (
-                    <div key={index} className="flex items-center space-x-2">
-                      <Input value={link} readOnly className="flex-1" />
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => removeVideoLink(index)}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  ))}
-                  <div className="flex items-center space-x-2">
-                    <Input
-                      value={newVideoLink}
-                      onChange={(e) => setNewVideoLink(e.target.value)}
-                      placeholder="Enter video URL (YouTube, Twitter, etc.)"
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={addVideoLink}
-                      disabled={!newVideoLink.trim()}
-                    >
-                      <Plus className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Reporter Information */}
-            <div className="space-y-4">
-              <h3 className="font-medium text-sm uppercase tracking-wide text-muted-foreground">
-                Contact Information (Optional)
-              </h3>
-              
-              <p className="text-sm text-muted-foreground">
-                All reports are anonymous by default. You can optionally provide contact information 
-                if you want to receive updates about this case.
-              </p>
-
-              {/* Updates Option */}
-              <div className="space-y-4">
-                <div className="flex items-center space-x-2">
-                  <Checkbox
-                    id="wantsUpdates"
-                    checked={formData.wantsUpdates || false}
-                    onCheckedChange={(checked) => setFormData({ ...formData, wantsUpdates: !!checked })}
-                  />
-                  <Label htmlFor="wantsUpdates" className="text-sm font-medium">
-                    I want to receive updates about this case
-                  </Label>
-                </div>
-                
-                {formData.wantsUpdates && (
-                  <div>
-                    <Label htmlFor="reporterContact">Contact (Phone/Email) *</Label>
-                    <Input
-                      id="reporterContact"
-                      value={formData.reporterContact || ''}
-                      onChange={(e) => setFormData({ ...formData, reporterContact: e.target.value })}
-                      placeholder="Phone number or email for updates"
-                      required
-                    />
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Your contact information will be kept confidential and only used for case updates. 
-                      Your name will never be collected or displayed.
+                  {form.photos && form.photos.length > 0 && (
+                    <p className={hint}>
+                      {form.photos.length} {form.photos.length === 1 ? 'photo' : 'photos'} selected
                     </p>
+                  )}
+                  <p className={hint}>Photos can carry location data. Take a screenshot of a photo first if that worries you.</p>
+                </div>
+              </Section>
+
+              <Section title="Hearing back from us">
+                <label className="flex cursor-pointer items-start gap-3">
+                  <Checkbox
+                    checked={!!form.wantsUpdates}
+                    onCheckedChange={(c) => set('wantsUpdates', !!c)}
+                    className="mt-0.5"
+                  />
+                  <span className="text-[15px]">Tell me when this case is reviewed</span>
+                </label>
+                {form.wantsUpdates && (
+                  <div>
+                    <label htmlFor="reporterContact" className={label}>
+                      Phone or email
+                    </label>
+                    <input
+                      id="reporterContact"
+                      value={form.reporterContact || ''}
+                      onChange={(e) => set('reporterContact', e.target.value)}
+                      className={`${field} h-10`}
+                      autoComplete="off"
+                      {...err('reporterContact')}
+                    />
+                    <p className={hint}>
+                      It's never shown on the site. Leave this out if being contacted could put you at risk.
+                    </p>
+                    <FieldError id="reporterContact-error" message={errors.reporterContact} />
                   </div>
                 )}
-              </div>
+              </Section>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-4">
-              <Button type="button" variant="outline" onClick={onClose} className="flex-1" disabled={submitCaseMutation.isPending}>
+            <div className="flex flex-col-reverse gap-2 border-t border-line bg-card px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end sm:px-7">
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={submit.isPending}
+                className="h-11 rounded px-4 text-sm font-semibold text-ink hover:bg-secondary"
+              >
                 Cancel
-              </Button>
-              <Button type="submit" className="flex-1 bg-primary hover:bg-primary/90" disabled={submitCaseMutation.isPending}>
-                {submitCaseMutation.isPending ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Submitting...
-                  </>
-                ) : (
-                  'Submit Case for Review'
-                )}
-              </Button>
+              </button>
+              <button
+                type="submit"
+                disabled={submit.isPending}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded bg-ink px-5 text-sm font-semibold text-paper hover:bg-ink-soft disabled:opacity-70"
+              >
+                {submit.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+                {submit.isPending ? 'Sending…' : 'Send for review'}
+              </button>
             </div>
           </form>
-        </CardContent>
-      </Card>
-
-      {/* Location Picker Modal */}
-      {isLocationPickerOpen && (
-        <LocationPickerModal
-          onClose={() => setIsLocationPickerOpen(false)}
-          onLocationSelect={(locationData) => {
-            setSelectedLocation(locationData);
-            setIsLocationPickerOpen(false);
-          }}
-          initialLocation={selectedLocation || undefined}
-        />
-      )}
-    </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 };
 

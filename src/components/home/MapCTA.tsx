@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BadgeCheck, MousePointerClick } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Case } from '@/types';
 import { normalizeCountyName } from '@/utils/countyNormalization';
-import { CASE_TYPE_META, formatCaseType, formatFullDate } from './homeUtils';
+import { CASE_GROUPS, caseGroup, caseTypeLabel, displayName, formatCaseDate } from '@/lib/caseTypes';
 import { KENYA_COUNTIES, KENYA_VIEWBOX } from './kenyaCountyShapes';
+import SectionHeading from './SectionHeading';
 
 interface MapCTAProps {
   cases: Case[] | undefined;
@@ -14,241 +13,227 @@ interface MapCTAProps {
 
 const norm = (name: string) => name.toLowerCase().replace(/[^a-z]/g, '');
 
+// Sequential, one hue (ink), light → dark. Stepped classes read more honestly
+// than a continuous opacity scale. Zero gets its own neutral.
+const ZERO_FILL = '#E3E6E5';
+const RAMP = ['#C9D1DC', '#98A6BD', '#6A7D9C', '#3E5277', '#18223A'];
+
+function niceBreaks(max: number): number[] {
+  // Upper bounds of the first four classes; the last class is "above".
+  const candidates = [
+    [2, 5, 10, 20],
+    [5, 10, 25, 50],
+    [5, 20, 50, 100],
+    [10, 25, 100, 250],
+    [25, 100, 250, 500],
+  ];
+  return candidates.find((b) => max <= b[3] * 2) || candidates[candidates.length - 1];
+}
+
 const MapCTA = ({ cases, isLoading }: MapCTAProps) => {
   const navigate = useNavigate();
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
 
   const casesByCounty = useMemo(() => {
-    const map = new Map<string, Case[]>();
+    const m = new Map<string, Case[]>();
     for (const c of cases || []) {
       const key = norm(normalizeCountyName(c.county));
-      const list = map.get(key) || [];
+      const list = m.get(key) || [];
       list.push(c);
-      map.set(key, list);
+      m.set(key, list);
     }
-    return map;
+    return m;
   }, [cases]);
 
   const maxCount = useMemo(
-    () => Math.max(1, ...Array.from(casesByCounty.values(), (list) => list.length)),
+    () => Math.max(1, ...Array.from(casesByCounty.values(), (l) => l.length)),
     [casesByCounty]
   );
+  const breaks = niceBreaks(maxCount);
+  const classOf = (n: number) => (n <= 0 ? -1 : breaks.findIndex((b) => n <= b) === -1 ? 4 : breaks.findIndex((b) => n <= b));
 
   const activeKey = selected || hovered;
   const activeCases = activeKey ? casesByCounty.get(activeKey) || [] : [];
-  const activeName = activeKey
-    ? KENYA_COUNTIES.find((shape) => norm(shape.name) === activeKey)?.name || activeKey
-    : null;
+  const activeName = activeKey ? KENYA_COUNTIES.find((s) => norm(s.name) === activeKey)?.name || activeKey : null;
 
-  const nationalStats = useMemo(() => {
+  const national = useMemo(() => {
     const all = cases || [];
+    const counties = new Set(all.map((c) => norm(normalizeCountyName(c.county))).filter(Boolean));
     return {
       total: all.length,
       deaths: all.filter((c) => c.type === 'death').length,
-      enforcedDisappearances: all.filter((c) => c.type === 'enforced_disappearance').length,
+      disappeared: all.filter((c) => caseGroup(c.type) === 'disappeared').length,
+      counties: counties.size,
     };
   }, [cases]);
 
-  const typeBreakdown = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const c of activeCases) {
-      const key = c.type || 'other';
-      counts[key] = (counts[key] || 0) + 1;
-    }
-    return Object.entries(counts)
-      .map(([type, count]) => ({
-        type,
-        label: formatCaseType(type),
-        count,
-        color: CASE_TYPE_META[type as Case['type']]?.color || '#94a3b8',
-      }))
-      .sort((a, b) => b.count - a.count);
+  const groupBreakdown = useMemo(() => {
+    const counts = { death: 0, disappeared: 0, violence: 0 };
+    activeCases.forEach((c) => counts[caseGroup(c.type)]++);
+    return counts;
   }, [activeCases]);
 
   const recentCases = useMemo(
     () =>
       [...activeCases]
-        .filter((c) => c.date != null)
-        .sort((a, b) => new Date(b.date!).getTime() - new Date(a.date!).getTime())
-        .slice(0, 3),
+        .filter((c) => c.date)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .slice(0, 4),
     [activeCases]
   );
 
-  const fillFor = (name: string) => {
-    const count = (casesByCounty.get(norm(name)) || []).length;
-    if (count === 0) return { fill: '#0f172a', opacity: 0.05 };
-    const t = Math.pow(count / maxCount, 0.55);
-    return { fill: '#dc2626', opacity: 0.15 + 0.85 * t };
-  };
+  const legendLabels = [
+    `1–${breaks[0]}`,
+    `${breaks[0] + 1}–${breaks[1]}`,
+    `${breaks[1] + 1}–${breaks[2]}`,
+    `${breaks[2] + 1}–${breaks[3]}`,
+    `${breaks[3] + 1}+`,
+  ];
 
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-[#F3E7E4]/60">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
-        {/* Left: choropleth map */}
-        <div>
-          <svg
-            viewBox={KENYA_VIEWBOX}
-            className="w-full h-auto"
-            role="img"
-            aria-label="Map of Kenya shaded by documented police brutality cases per county"
-          >
-            {KENYA_COUNTIES.map((shape) => {
-              const key = norm(shape.name);
-              const { fill, opacity } = fillFor(shape.name);
-              const isActive = activeKey === key;
-              const isSelected = selected === key;
-              return (
-                <path
-                  key={shape.name}
-                  d={shape.d}
-                  fill={fill}
-                  fillOpacity={isActive ? Math.min(1, opacity + 0.25) : opacity}
-                  stroke={isSelected ? '#b91c1c' : isActive ? 'rgba(185,28,28,0.5)' : '#FAF3F1'}
-                  strokeWidth={isSelected ? 1.4 : isActive ? 1 : 0.6}
-                  className="cursor-pointer transition-[fill-opacity] duration-200"
-                  onMouseEnter={() => setHovered(key)}
-                  onMouseLeave={() => setHovered(null)}
-                  onClick={() => setSelected((prev) => (prev === key ? null : key))}
-                />
-              );
-            })}
-          </svg>
+    <section id="counties" className="border-y border-line bg-card px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          title="Cases by county"
+          subtitle="Darker counties have more documented cases. Select a county to see what happened there."
+        />
 
-          {/* Legend */}
-          <div className="flex items-center justify-center gap-3 mt-6">
-            <span className="text-[11px] text-slate-500">0 cases</span>
-            <div
-              className="h-2 w-40 rounded-full"
-              style={{ background: 'linear-gradient(to right, rgba(15,23,42,0.05), rgba(220,38,38,0.4), #dc2626)' }}
-            />
-            <span className="text-[11px] text-slate-500">{maxCount} cases</span>
-          </div>
-        </div>
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <figure>
+            <svg viewBox={KENYA_VIEWBOX} className="h-auto w-full" aria-label="Map of Kenya's 47 counties shaded by number of documented cases">
+              {KENYA_COUNTIES.map((shape) => {
+                const key = norm(shape.name);
+                const n = (casesByCounty.get(key) || []).length;
+                const cls = classOf(n);
+                const isSelected = selected === key;
+                const isActive = activeKey === key;
+                return (
+                  <path
+                    key={shape.name}
+                    d={shape.d}
+                    fill={cls < 0 ? ZERO_FILL : RAMP[cls]}
+                    stroke={isSelected || isActive ? '#C0262D' : '#F8F9F8'}
+                    strokeWidth={isSelected ? 2 : isActive ? 1.4 : 0.7}
+                    strokeLinejoin="round"
+                    tabIndex={0}
+                    role="button"
+                    aria-pressed={isSelected}
+                    aria-label={`${shape.name}: ${n} ${n === 1 ? 'case' : 'cases'}`}
+                    className="cursor-pointer outline-none focus-visible:stroke-ink"
+                    onMouseEnter={() => setHovered(key)}
+                    onMouseLeave={() => setHovered(null)}
+                    onFocus={() => setHovered(key)}
+                    onBlur={() => setHovered(null)}
+                    onClick={() => setSelected((p) => (p === key ? null : key))}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelected((p) => (p === key ? null : key));
+                      }
+                    }}
+                  />
+                );
+              })}
+            </svg>
+            <figcaption className="mt-5">
+              <p className="mb-2 text-sm font-semibold text-ink">Documented cases per county</p>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-muted">
+                <li className="flex items-center gap-1.5">
+                  <span className="h-3 w-5 rounded-sm border border-line" style={{ background: ZERO_FILL }} aria-hidden="true" />
+                  None
+                </li>
+                {RAMP.map((color, i) => (
+                  <li key={color} className="flex items-center gap-1.5 tabular">
+                    <span className="h-3 w-5 rounded-sm" style={{ background: color }} aria-hidden="true" />
+                    {legendLabels[i]}
+                  </li>
+                ))}
+              </ul>
+            </figcaption>
+          </figure>
 
-        {/* Right: live data panel */}
-        <div className="flex min-h-[420px] flex-col overflow-hidden rounded-2xl border border-red-100 bg-gradient-to-b from-white to-[#FDF8F6] shadow-sm">
-          <div className="flex-1 p-6 sm:p-7">
+          <div className="lg:sticky lg:top-24" aria-live="polite">
             {isLoading ? (
-              <div className="space-y-4 animate-pulse">
-                <div className="h-4 w-24 bg-slate-100 rounded" />
-                <div className="h-8 w-48 bg-slate-100 rounded" />
-                <div className="h-24 bg-slate-100 rounded" />
+              <div className="space-y-4" aria-busy="true">
+                <div className="h-9 w-48 animate-pulse rounded bg-line" />
+                <div className="h-24 animate-pulse rounded bg-line/70" />
               </div>
             ) : activeName ? (
-              <>
-                <div className="mb-4 text-[10px] font-bold uppercase tracking-[0.25em] text-red-600/80">
-                  {selected ? 'Selected county' : 'Hovering'}
-                </div>
-                <div className="flex items-end justify-between gap-4 mb-6">
-                  <h3 className="text-3xl font-black text-slate-900">{activeName}</h3>
-                  <div className="text-right">
-                    <span className="text-4xl font-black text-red-600">{activeCases.length}</span>
-                    <span className="block text-xs text-slate-400">documented {activeCases.length === 1 ? 'case' : 'cases'}</span>
-                  </div>
+              <div>
+                <div className="flex items-baseline justify-between gap-4 border-b-2 border-ink pb-3">
+                  <h3 className="text-3xl font-bold font-narrow">{activeName}</h3>
+                  <p className="text-right">
+                    <span className="text-3xl font-bold tabular font-narrow">{activeCases.length}</span>
+                    <span className="ml-1.5 text-sm text-ink-muted">{activeCases.length === 1 ? 'case' : 'cases'}</span>
+                  </p>
                 </div>
 
                 {activeCases.length > 0 ? (
                   <>
-                    {/* Type breakdown */}
-                    <div className="space-y-2.5 mb-6">
-                      {typeBreakdown.map((t) => (
-                        <div key={t.type} className="flex items-center gap-3">
-                          <span className="w-28 shrink-0 text-xs text-slate-500">{t.label}</span>
-                          <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                            <div
-                              className="h-full rounded-full"
-                              style={{
-                                width: `${(t.count / activeCases.length) * 100}%`,
-                                backgroundColor: t.color,
-                              }}
-                            />
-                          </div>
-                          <span className="w-6 text-right text-xs font-semibold text-slate-700">{t.count}</span>
+                    <dl className="divide-y divide-line">
+                      {(Object.keys(groupBreakdown) as (keyof typeof groupBreakdown)[]).map((g) => (
+                        <div key={g} className="flex items-center gap-3 py-2.5">
+                          <span className="h-2.5 w-2.5 rounded-full" style={{ background: CASE_GROUPS[g].color }} aria-hidden="true" />
+                          <dt className="flex-1 text-[15px]">{CASE_GROUPS[g].label}</dt>
+                          <dd className="font-semibold tabular">{groupBreakdown[g]}</dd>
                         </div>
                       ))}
-                    </div>
+                    </dl>
 
-                    {/* Recent cases */}
-                    <div className="space-y-2">
+                    <h4 className="mb-2 mt-6 text-sm font-semibold text-ink-muted">Most recent</h4>
+                    <ul className="divide-y divide-line border-y border-line">
                       {recentCases.map((c) => (
-                        <button
-                          key={c.id}
-                          onClick={() => navigate(`/case/${c.id}`)}
-                          className="w-full flex items-center justify-between gap-3 text-left p-3 rounded-xl bg-[#FDF8F6] border border-red-50 hover:border-red-200 hover:bg-red-50/50 transition-colors"
-                        >
-                          <span className="text-sm font-medium text-slate-800 truncate">
-                            {c.victimName || 'Unnamed victim'}
-                          </span>
-                          <span className="text-xs text-slate-400 whitespace-nowrap">{formatFullDate(c.date)}</span>
-                        </button>
+                        <li key={c.id}>
+                          <Link to={`/case/${c.id}`} className="group flex items-baseline justify-between gap-3 py-2.5">
+                            <span className="min-w-0">
+                              <span className="block truncate font-medium group-hover:underline">{displayName(c.victimName)}</span>
+                              <span className="text-xs text-ink-muted">{caseTypeLabel(c.type)}</span>
+                            </span>
+                            <span className="shrink-0 text-sm text-ink-muted tabular">{formatCaseDate(c.date, 'short')}</span>
+                          </Link>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
+                    <button
+                      onClick={() => navigate('/map')}
+                      className="mt-5 h-10 rounded bg-ink px-4 text-sm font-semibold text-paper hover:bg-ink-soft"
+                    >
+                      See {activeName} on the map
+                    </button>
                   </>
                 ) : (
-                  <p className="text-sm text-slate-400">No documented cases in this county yet.</p>
+                  <p className="pt-4 text-ink-muted">No cases from {activeName} have been documented yet.</p>
                 )}
-              </>
+              </div>
             ) : (
-              <>
-                <div className="mb-4 text-[10px] font-bold uppercase tracking-[0.25em] text-red-600/80">
-                  National overview
+              <div>
+                <div className="border-b-2 border-ink pb-3">
+                  <h3 className="text-3xl font-bold font-narrow">All of Kenya</h3>
                 </div>
-                <h3 className="text-3xl font-black text-slate-900 mb-6">Kenya</h3>
-
-                <div className="grid grid-cols-3 gap-4">
-                  <div>
-                    <div className="text-3xl font-black text-red-600">{nationalStats.total}</div>
-                    <div className="text-xs text-slate-400 mt-1">Total cases</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-black text-slate-900">{nationalStats.deaths}</div>
-                    <div className="text-xs text-slate-400 mt-1">Deaths</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-black text-slate-900">{nationalStats.enforcedDisappearances}</div>
-                    <div className="text-xs text-slate-400 mt-1">Enforced disappearances</div>
-                  </div>
-                </div>
-              </>
+                <dl className="divide-y divide-line">
+                  {[
+                    ['Documented cases', national.total, null],
+                    ['People killed', national.deaths, CASE_GROUPS.death.color],
+                    ['Abducted or disappeared', national.disappeared, CASE_GROUPS.disappeared.color],
+                    ['Counties with cases', `${national.counties} of 47`, null],
+                  ].map(([label, value, color]) => (
+                    <div key={label as string} className="flex items-center gap-3 py-3">
+                      {color ? (
+                        <span className="h-2.5 w-2.5 rounded-full" style={{ background: color as string }} aria-hidden="true" />
+                      ) : (
+                        <span className="w-2.5" aria-hidden="true" />
+                      )}
+                      <dt className="flex-1 text-[15px]">{label}</dt>
+                      <dd className="text-xl font-bold tabular font-narrow">{typeof value === 'number' ? value.toLocaleString() : value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 text-sm text-ink-muted">Select a county on the map to see its cases.</p>
+              </div>
             )}
           </div>
-
-          {/* Footer bar — same as data cards */}
-          <div className="flex items-center justify-between gap-3 border-t border-red-100 bg-[#FDF6F4] px-6 py-3">
-            <span className="text-xs text-slate-500 flex items-center gap-1.5">
-              {activeName && activeCases.length > 0 ? (
-                <>
-                  <BadgeCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  {activeCases.filter((c) => c.community_verified).length} community verified
-                </>
-              ) : (
-                <>
-                  <MousePointerClick className="w-3.5 h-3.5 text-red-500" />
-                  Click a county on the map to see its data
-                </>
-              )}
-            </span>
-            <button
-              onClick={() => navigate('/map')}
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition-colors"
-            >
-              View on map
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
         </div>
-      </div>
-
-      <div className="text-center mt-14">
-        <Button
-          onClick={() => navigate('/map')}
-          size="lg"
-          className="rounded-full bg-red-600 hover:bg-red-700 text-white px-8 font-semibold shadow-lg shadow-red-200 gap-2"
-        >
-          Launch the interactive map
-          <ArrowRight className="w-5 h-5" />
-        </Button>
       </div>
     </section>
   );

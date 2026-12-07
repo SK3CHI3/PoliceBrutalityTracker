@@ -18,7 +18,22 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				sans: ['Archivo', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+				serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+			},
 			colors: {
+				paper: '#EEF0EF',
+				ink: {
+					DEFAULT: '#18223A',
+					soft: '#2B3752',
+					muted: '#57606B',
+					faint: '#8A939B',
+				},
+				line: '#D3D8DA',
+				death: { DEFAULT: '#C0262D', soft: '#F6E3E3' },
+				disappeared: { DEFAULT: '#6A4CE2', soft: '#ECE8FB' },
+				violence: { DEFAULT: '#00917F', soft: '#DFF1EE' },
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

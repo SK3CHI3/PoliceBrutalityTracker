@@ -1,138 +1,128 @@
-import { useState } from 'react';
-import MapView from '@/components/MapView';
-import Header from '@/components/Header';
-import SubmitCaseModal from '@/components/SubmitCaseModal';
-import DataSidebar from '@/components/DataSidebar';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { SlidersHorizontal, X } from 'lucide-react';
+import SiteHeader from '@/components/SiteHeader';
+import DataSidebar, { EMPTY_FILTERS, countActiveFilters } from '@/components/DataSidebar';
 import CaseModal from '@/components/CaseModal';
 import SEOHead from '@/components/SEOHead';
 import StructuredData from '@/components/StructuredData';
-
 import { Case, FilterState } from '@/types';
 import { useCases } from '@/hooks/useCases';
 import { useVisitorTracking } from '@/hooks/useVisitorTracking';
-import { normalizeCountyName } from '@/utils/countyNormalization';
-import { SidebarProvider, Sidebar, SidebarTrigger } from '@/components/ui/sidebar';
-import { Loader2 } from 'lucide-react';
+import { matchesFilters } from '@/lib/caseFilters';
+
+const MapView = lazy(() => import('@/components/MapView'));
 
 const MapPage = () => {
-  // Track visitor
   useVisitorTracking();
 
-  const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [selectedCase, setSelectedCase] = useState<Case | null>(null);
-  const [filters, setFilters] = useState<FilterState>({
-    search: '',
-    counties: [],
-    caseTypes: [],
-    dateRange: { start: '', end: '' },
-  });
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
+  const { data: cases = [], isLoading, error, refetch } = useCases();
 
-  // Fetch cases from Supabase
-  const { data: cases = [], isLoading, error } = useCases();
+  const filteredCases = useMemo(() => cases.filter((c) => matchesFilters(c, filters)), [cases, filters]);
 
-  const filteredCases = cases.filter(caseItem => {
-    const matchesSearch = !filters.search ||
-      caseItem.victimName?.toLowerCase().includes(filters.search.toLowerCase()) ||
-      caseItem.location?.toLowerCase().includes(filters.search.toLowerCase()) ||
-      caseItem.description?.toLowerCase().includes(filters.search.toLowerCase());
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFiltersOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [filtersOpen]);
 
-    const normalizedCounty = normalizeCountyName(caseItem.county);
-    const matchesCounty = filters.counties.length === 0 || filters.counties.includes(normalizedCounty);
-    const matchesCaseType = filters.caseTypes.length === 0 || filters.caseTypes.includes(caseItem.type);
+  const active = countActiveFilters(filters);
 
-    const start = filters.dateRange?.start;
-    const end = filters.dateRange?.end;
-    const matchesDateRange = (!start || caseItem.date >= start) &&
-                            (!end || caseItem.date <= end);
-
-    return matchesSearch && matchesCounty && matchesCaseType && matchesDateRange;
-  });
-
-  // Show loading state
-  if (isLoading) {
-    return (
-      <div className="h-screen w-full bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 flex items-center justify-center">
-        <div className="flex flex-col items-center space-y-4">
-          <Loader2 className="h-8 w-8 animate-spin text-red-400" />
-          <p className="text-white">Loading cases...</p>
-        </div>
-      </div>
-    );
-  }
-
-  // Show error state
-  if (error) {
-    return (
-      <div className="h-screen w-full bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 flex items-center justify-center">
-        <div className="flex flex-col items-center space-y-4 text-center">
-          <p className="text-red-400 text-lg">Error loading cases</p>
-          <p className="text-gray-400">{error.message}</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const sidebar = (
+    <DataSidebar
+      filters={filters}
+      onFiltersChange={setFilters}
+      filteredCasesCount={filteredCases.length}
+      totalCasesCount={cases.length}
+      cases={cases}
+    />
+  );
 
   return (
     <>
       <SEOHead
-        title="Interactive Map | PoliceBrutalityTracker - Police Brutality Tracking"
-        description="Explore police brutality incidents across Kenya with our interactive map. Filter by county, case type, and date range to understand patterns and trends."
-        keywords="police brutality map, Kenya incidents, interactive map, case tracking, county data, incident visualization"
+        title="Map of police brutality cases in Kenya | PoliceBrutalityTracker"
+        description="Every documented police brutality case in Kenya on one map. Filter by county, type of incident and date."
+        keywords="police brutality map, Kenya incidents, interactive map, case tracking, county data"
         url="https://policebrutalitytracker.co.ke/map"
       />
-      <StructuredData cases={filteredCases as any} pageType="map" />
-      
-      <SidebarProvider>
-        {/* Mobile Sidebar Trigger */}
-        <div className="fixed top-4 left-4 z-50 md:hidden">
-          <SidebarTrigger />
-        </div>
-        <div className="h-screen w-full bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 overflow-hidden flex flex-col">
-        <Header
-          onOpenFilters={() => {}} // Not needed with sidebar
-          onSubmitCase={() => setIsSubmitModalOpen(true)}
-          caseCount={filteredCases.length}
+      <StructuredData cases={filteredCases} pageType="map" />
+
+      <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-paper">
+        <SiteHeader
+          variant="app"
+          extra={
+            <button
+              onClick={() => setFiltersOpen(true)}
+              className="inline-flex h-9 items-center gap-2 rounded border border-line bg-card px-3 text-sm font-medium text-ink md:hidden"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              Filters{active > 0 ? ` (${active})` : ''}
+            </button>
+          }
         />
-        <div className="flex flex-1 min-h-0">
-          <Sidebar>
-            <DataSidebar
-              filters={filters}
-              onFiltersChange={setFilters}
-              filteredCasesCount={filteredCases.length}
-              totalCasesCount={cases.length}
-              cases={cases}
-            />
-          </Sidebar>
-          <div className="flex-1 relative min-h-0">
-            <MapView
-              cases={filteredCases}
-              onViewDetails={(caseItem) => setSelectedCase(caseItem)}
-            />
+
+        <div className="flex min-h-0 flex-1">
+          <aside aria-label="Filters" className="hidden w-80 shrink-0 border-r border-line md:block">
+            {sidebar}
+          </aside>
+
+          <main className="relative min-h-0 flex-1">
+            {error ? (
+              <div className="flex h-full items-center justify-center p-6">
+                <div className="max-w-sm text-center">
+                  <p className="font-semibold text-ink">The cases couldn't be loaded.</p>
+                  <p className="mt-1 text-sm text-ink-muted">Check your connection, then try again.</p>
+                  <button
+                    onClick={() => refetch()}
+                    className="mt-4 h-9 rounded bg-ink px-4 text-sm font-semibold text-paper hover:bg-ink-soft"
+                  >
+                    Try again
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <Suspense fallback={<div className="absolute inset-0 bg-paper" />}>
+                <MapView
+                  cases={filteredCases}
+                  filterKey={active > 0 ? JSON.stringify(filters) : ''}
+                  onViewDetails={setSelectedCase}
+                />
+              </Suspense>
+            )}
+            {isLoading && (
+              <div className="pointer-events-none absolute left-1/2 top-4 z-20 -translate-x-1/2 rounded-full border border-line bg-card px-4 py-1.5 text-sm text-ink-muted shadow">
+                Loading cases…
+              </div>
+            )}
+          </main>
+        </div>
+      </div>
+
+      {/* Mobile filter sheet */}
+      {filtersOpen && (
+        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Filters">
+          <div className="absolute inset-0 bg-ink/40" onClick={() => setFiltersOpen(false)} />
+          <div className="absolute inset-x-0 bottom-0 flex h-[85dvh] flex-col overflow-hidden rounded-t-lg bg-card shadow-2xl">
+            <div className="flex items-center justify-between border-b border-line px-5 py-3">
+              <h2 className="font-semibold">Filters</h2>
+              <button
+                onClick={() => setFiltersOpen(false)}
+                className="inline-flex h-9 items-center gap-1 rounded px-2 text-sm font-semibold text-ink hover:bg-secondary"
+              >
+                Show {filteredCases.length.toLocaleString()} cases
+                <X className="ml-1 h-4 w-4" />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1">{sidebar}</div>
           </div>
         </div>
+      )}
 
-
-        {/* Detail Modal */}
-        {selectedCase && (
-          <CaseModal
-            case={selectedCase}
-            onClose={() => setSelectedCase(null)}
-          />
-        )}
-
-        {isSubmitModalOpen && (
-          <SubmitCaseModal
-            onClose={() => setIsSubmitModalOpen(false)}
-          />
-        )}
-        </div>
-      </SidebarProvider>
+      {selectedCase && <CaseModal case={selectedCase} onClose={() => setSelectedCase(null)} />}
     </>
   );
 };

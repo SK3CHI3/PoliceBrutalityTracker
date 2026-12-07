@@ -227,27 +227,27 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
   const isValidSelection = selectedPosition && locationName.trim() && countyName.trim();
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" aria-label="Choose the location" className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/50">
       <div className="w-full max-w-4xl mx-4 max-h-[90vh] flex flex-col">
         <Card className="flex-1 overflow-hidden">
           <CardHeader className="border-b border-border">
             <div className="flex items-center justify-between">
               <CardTitle className="text-lg flex items-center space-x-2">
-                <MapPin className="w-5 h-5 text-red-500" />
-                <span>Select Incident Location</span>
+                <MapPin className="w-5 h-5 text-ink" />
+                <span>Where did it happen?</span>
               </CardTitle>
               <Button variant="ghost" size="sm" onClick={onClose}>
                 <X className="w-4 h-4" />
               </Button>
             </div>
             <p className="text-sm text-muted-foreground">
-              Search for a location or click on the map to select the exact incident location.
+              Search for a place, or select the spot on the map. If you only know the town or county, choose its centre.
             </p>
             
             {/* Search Bar */}
             <div className="mt-4 relative">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-ink-faint" />
                 <Input
                   type="text"
                   placeholder="Search for a location in Kenya (e.g., Kibera, Nairobi CBD, Mombasa)..."
@@ -256,23 +256,23 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
                   className="pl-10 pr-10"
                 />
                 {isSearching && (
-                  <Loader2 className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 animate-spin" />
+                  <Loader2 className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-ink-faint animate-spin" />
                 )}
               </div>
               
               {/* Search Results Dropdown */}
               {showResults && searchResults.length > 0 && (
-                <div className="absolute z-50 w-full mt-2 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                <div className="absolute z-50 w-full mt-2 bg-card border border-line rounded-md shadow-lg max-h-60 overflow-y-auto">
                   {searchResults.map((result, idx) => (
                     <button
                       key={idx}
                       onClick={() => handleSearchResultClick(result)}
-                      className="w-full text-left px-4 py-3 hover:bg-gray-50 border-b border-gray-100 last:border-b-0 transition-colors"
+                      className="w-full text-left px-4 py-3 hover:bg-secondary border-b border-line last:border-b-0"
                     >
                       <div className="flex items-start space-x-2">
-                        <MapPin className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                        <MapPin className="w-4 h-4 text-ink-muted mt-0.5 flex-shrink-0" />
                         <div>
-                          <p className="text-sm font-medium text-gray-900">{result.display_name}</p>
+                          <p className="text-sm font-medium text-ink">{result.display_name}</p>
                         </div>
                       </div>
                     </button>
@@ -281,15 +281,15 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
               )}
               
               {showResults && searchResults.length === 0 && !isSearching && searchQuery.length >= 3 && (
-                <div className="absolute z-50 w-full mt-2 bg-white border border-gray-200 rounded-lg shadow-lg p-4">
-                  <p className="text-sm text-gray-500 text-center">No locations found. Try a different search term.</p>
+                <div className="absolute z-50 w-full mt-2 bg-card border border-line rounded-md shadow-lg p-4">
+                  <p className="text-sm text-ink-muted text-center">No places match. Try a nearby town or landmark.</p>
                 </div>
               )}
             </div>
           </CardHeader>
         
         <CardContent className="p-0">
-          <div className="grid grid-cols-1 lg:grid-cols-3 h-[500px]">
+          <div className="grid grid-cols-1 lg:grid-cols-3 h-[60vh] lg:h-[500px]">
             {/* Map */}
             <div className="lg:col-span-2 relative">
               <Map
@@ -299,7 +299,7 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
                   zoom: selectedPosition ? 14 : 10,
                 }}
                 style={{ width: '100%', height: '100%' }}
-                mapStyle="https://tiles.openfreemap.org/styles/bright"
+                mapStyle="https://tiles.openfreemap.org/styles/positron"
                 maxZoom={18}
                 minZoom={2}
               >
@@ -314,7 +314,7 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
                     anchor="bottom"
                   >
                     <svg width="25" height="41" viewBox="0 0 25 41" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12.5 0C5.596 0 0 5.596 0 12.5C0 19.404 12.5 41 12.5 41S25 19.404 25 12.5C25 5.596 19.404 0 12.5 0ZM12.5 17C10.015 17 8 14.985 8 12.5C8 10.015 10.015 8 12.5 8C14.985 8 17 10.015 17 12.5C17 14.985 14.985 17 12.5 17Z" fill="#EF4444"/>
+                      <path d="M12.5 0C5.596 0 0 5.596 0 12.5C0 19.404 12.5 41 12.5 41S25 19.404 25 12.5C25 5.596 19.404 0 12.5 0ZM12.5 17C10.015 17 8 14.985 8 12.5C8 10.015 10.015 8 12.5 8C14.985 8 17 10.015 17 12.5C17 14.985 14.985 17 12.5 17Z" fill="#18223A"/>
                     </svg>
                   </Marker>
                 )}
@@ -323,25 +323,25 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
               {/* Instructions overlay */}
               {!selectedPosition && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="bg-white/95 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-200 max-w-sm text-center">
-                    <MapPin className="w-8 h-8 text-red-500 mx-auto mb-2" />
-                    <p className="text-sm font-medium text-gray-900">Click anywhere on the map</p>
-                    <p className="text-xs text-gray-600">to select the incident location</p>
+                  <div className="bg-card/95 rounded-md p-4 shadow-lg border border-line max-w-sm text-center">
+                    <MapPin className="w-8 h-8 text-ink mx-auto mb-2" />
+                    <p className="text-sm font-medium text-ink">Select a spot on the map</p>
+                    <p className="text-xs text-ink-muted">or search for a place above</p>
                   </div>
                 </div>
               )}
             </div>
             
             {/* Location Details */}
-            <div className="p-6 border-l border-border bg-gray-50/50">
+            <div className="p-6 border-l border-border bg-paper">
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-medium text-sm uppercase tracking-wide text-muted-foreground mb-3">
-                    Location Details
+                  <h3 className="font-semibold text-sm text-ink mb-3">
+                    Place details
                   </h3>
 
                   {selectedPosition && (
-                    <div className="text-xs text-gray-500 mb-4 p-2 bg-white rounded border">
+                    <div className="text-xs text-ink-muted mb-4 p-2 bg-card rounded border border-line tabular">
                       <strong>Coordinates:</strong><br />
                       Lat: {selectedPosition[0].toFixed(6)}<br />
                       Lng: {selectedPosition[1].toFixed(6)}
@@ -351,7 +351,7 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
 
                 <div className="space-y-3">
                   <div>
-                    <Label htmlFor="locationName">Location Name *</Label>
+                    <Label htmlFor="locationName">Place name</Label>
                     <Input
                       id="locationName"
                       value={locationName}
@@ -360,12 +360,12 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
                       disabled={isGeocoding}
                     />
                     {isGeocoding && (
-                      <p className="text-xs text-gray-500 mt-1">Looking up location...</p>
+                      <p className="text-xs text-ink-muted mt-1">Looking up the place name…</p>
                     )}
                   </div>
 
                   <div>
-                    <Label htmlFor="countyName">County *</Label>
+                    <Label htmlFor="countyName">County</Label>
                     <Input
                       id="countyName"
                       value={countyName}
@@ -377,8 +377,8 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
                 </div>
 
                 {!selectedPosition && (
-                  <div className="text-xs text-gray-500 text-center pt-4">
-                    Please select a location on the map first
+                  <div className="text-xs text-ink-muted text-center pt-4">
+                    Choose a spot on the map first.
                   </div>
                 )}
               </div>
@@ -399,10 +399,10 @@ const LocationPickerModal = ({ onClose, onLocationSelect, initialLocation }: Loc
           <Button
             onClick={handleConfirm}
             disabled={!isValidSelection || isGeocoding}
-            className="flex-1 order-1 sm:order-2 bg-red-600 hover:bg-red-700 text-white"
+            className="flex-1 order-1 sm:order-2"
           >
             <Check className="w-4 h-4 mr-2" />
-            Confirm Location
+            Use this location
           </Button>
         </div>
       </div>

@@ -1,23 +1,21 @@
 import { Case } from '@/types';
+import { CASE_TYPES, CASE_GROUPS, caseTypeLabel } from '@/lib/caseTypes';
 
-export const CASE_TYPE_META: Record<Case['type'], { label: string; color: string; badgeClass: string }> = {
-  death: { label: 'Death', color: '#ef4444', badgeClass: 'bg-red-500/15 text-red-400 border-red-500/30' },
-  assault: { label: 'Assault', color: '#fb923c', badgeClass: 'bg-orange-500/15 text-orange-400 border-orange-500/30' },
-  harassment: { label: 'Harassment', color: '#facc15', badgeClass: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30' },
-  unlawful_arrest: { label: 'Unlawful Arrest', color: '#60a5fa', badgeClass: 'bg-blue-500/15 text-blue-400 border-blue-500/30' },
-  abduction: { label: 'Abduction', color: '#c084fc', badgeClass: 'bg-purple-500/15 text-purple-400 border-purple-500/30' },
-  other: { label: 'Other', color: '#9ca3af', badgeClass: 'bg-gray-500/15 text-gray-400 border-gray-500/30' },
-};
+export const CASE_TYPE_META: Record<Case['type'], { label: string; color: string; badgeClass: string }> =
+  Object.fromEntries(
+    (Object.keys(CASE_TYPES) as Case['type'][]).map((t) => {
+      const group = CASE_TYPES[t].group;
+      const badgeClass =
+        group === 'death'
+          ? 'bg-death-soft text-death border-death/30'
+          : group === 'disappeared'
+          ? 'bg-disappeared-soft text-disappeared border-disappeared/30'
+          : 'bg-violence-soft text-violence border-violence/30';
+      return [t, { label: CASE_TYPES[t].label, color: CASE_GROUPS[group].color, badgeClass }];
+    })
+  ) as Record<Case['type'], { label: string; color: string; badgeClass: string }>;
 
-export const formatCaseType = (type: string | null | undefined): string => {
-  if (!type) return 'Unknown';
-  const meta = CASE_TYPE_META[type as Case['type']];
-  if (meta) return meta.label;
-  return type
-    .split('_')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-};
+export const formatCaseType = (type: string | null | undefined): string => caseTypeLabel(type);
 
 export const formatRelativeDate = (dateString: string | null | undefined): string => {
   if (!dateString) return 'Unknown date';

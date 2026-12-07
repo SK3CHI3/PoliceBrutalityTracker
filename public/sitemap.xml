@@ -4,48 +4,1392 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://policebrutalitytracker.co.ke/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/map</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/cases</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/cases-index</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/news</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/37cf1a6f-1c78-498b-9569-b10bc2878756</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/63dd8e95-a0ba-407e-ae6e-a186a4ace727</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/6770ebd9-41e1-4352-b513-3183d4175002</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/2ccd99ff-3541-483a-9612-7a0f931a6a02</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/daa0104f-8f89-4e52-a6dc-6c56e3c9badb</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/322e41b2-2714-4682-b73a-3310d5f03b48</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/bb1b57a3-bb7c-46f2-8cee-587f7a2208c8</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5baf0da1-6a21-49a7-8376-4ab9a1d1cbf3</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/00eb968e-6097-486e-bafb-8a6dbc4343bb</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9c5b5526-1088-4efe-ae8f-31127a85bfb6</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/22172ab0-c6f6-4d31-8964-eb70606c1d45</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/dcb29f4e-211c-4a6a-8dfe-61556f2ff534</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/036dd324-5416-4953-8c64-a360ca8b6f87</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/387afdce-61a6-48f6-8fda-443b8e77d4a1</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/95138700-782a-4681-8dba-7be0ff95afe8</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/208c7de3-8c23-48a3-8a23-18920add89e4</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/44460553-6496-4e7c-b4e1-ec44835c45fd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8a85c317-d3a7-4fa2-9502-90548abdf691</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/de2c8895-f92f-4813-806b-d3f0e5900478</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/fd6e5dd8-6a48-4f9f-ab5f-ec1711245f4e</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/55cf9d37-5fcd-4906-a975-0dda7cb7f119</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5602e1f2-a74f-48a6-ac9a-292f60117275</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9cb14b69-caed-4224-a0f2-09f64acf5e7c</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/636656bb-ef73-426b-b2f0-c98d91589183</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/84718fc4-75f9-4244-8b72-c0f0018156eb</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/bb9fc4e2-52b1-431e-9874-0cced498b847</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/91b6f6bd-dc11-4527-aa4e-cb27429e1a98</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/7c5b5ce5-a3a2-46d8-9d8d-6511c99a72a1</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b3d915dd-2b8d-4419-b07c-4beb5130034a</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d5716ea0-05c7-4759-bead-542305844e47</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1f4854a5-7067-4fcb-8304-dcb0a3e5b779</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/46b28db9-ef06-4c80-91c3-29d7a7db9af2</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d4209860-71a5-4fd1-b2c2-1dd434ab34ad</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/effa30a9-8435-4b2c-999c-0f991c73a789</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/607d78f3-6daf-43b2-b89a-4a3e18d6b867</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8c275ace-81fe-45dd-9e53-635884e6e369</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9afac973-cf78-41e7-9dc4-be2f70cc7061</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/14251baa-1211-4da3-9ca4-6941ae82fdf1</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d69c9638-fbdb-43c7-be4b-491878248820</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/3921a55e-61cc-4d56-9c9e-d3c47b9c1f2c</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/797d061a-eef4-4aa5-ac2d-72c1b8866704</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/84caf7de-a6c0-4951-bf24-b29e9f077a0f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/0875a105-ea0c-4df9-b364-d1c08458e8b2</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/58e23a19-692a-4273-af55-93d0ef2f28e2</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/0d0c515f-8341-4182-a91a-68204134ca90</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9076e516-0b42-43c0-9fc5-141f339df348</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5f2a8256-8ea1-4c06-b9bd-f9615cabd16e</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/50bf1bbd-5738-4714-af1b-7e5c5b1a48a8</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1f0c6366-1b92-4112-8425-ac28f0c41cf2</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/0f749ec2-a865-481a-9cb9-9fee6d8724f9</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/fe651371-ac6c-4b73-977a-a756fc93a981</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d24bee88-24ef-4a06-a29c-e90590959156</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/da163932-25f0-435c-82ce-070922372610</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/90f6e2fb-241c-49eb-844f-98859cb9fddd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1cfb9072-65bb-449a-aa13-ecae705f23bd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/35e41e13-50bf-4bed-b476-c281a468d5d2</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/85a6646c-049a-488d-b373-ed482643b19d</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/3543bc8e-a1f8-411b-bb59-6dfb29059323</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5591f318-40d9-4161-8f1d-297125e618cd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/88dcfbfe-f5b3-4c58-99b0-98cdd886960a</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d18df782-5a17-4e2e-8df8-4f13e55ec6ac</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/bd3de959-e838-4273-ae56-fe5d49e83c60</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/791d528e-eab5-4f57-af4d-b0cbd26157cb</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/75875a4a-2784-47d7-ac8f-5daa33e9b582</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e919aa19-3401-4cd8-9017-c3fcbdc0eca9</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f66ddfee-d3bc-4a19-883e-8cf430eed8e9</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5ddf5002-bcb7-4cc4-b04c-2e519a781a23</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8e0b1686-17f3-40f9-90bb-8b4caf55909f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/eff1508d-1b95-4297-b9c2-4dfb39323e16</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ffe74394-6415-4b4f-9f86-f25af58cf133</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/2c92163a-7bbb-4dae-bd0e-cb7a785fcd77</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/7e7303d2-2bc4-4470-8150-877fac8622b5</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a5e2bfdc-a48c-439a-8f66-8bed146a4503</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e2b198a9-18c2-41fa-8317-8852859c4306</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/54774b3e-ba77-48d9-b8ff-384741209689</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5eb87743-d52c-4ea7-9b0f-9fa2af5c4214</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e7c26d3d-fa09-4400-99dc-5fabe6f63da9</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/0f6d4a1d-e24d-47d3-9f34-ebcb57b637ba</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/7d2ed251-ad7b-4736-9460-39bdd0dd9d7c</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/c4d5a108-a7c8-418e-b995-7468dc478f9b</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9a00e209-5bb6-4700-a660-f9ae7071626b</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/dac544b7-d7b9-47ce-ade7-07fbb516b34a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8db3872d-f77a-4dd1-827d-d32fc2189247</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d50b3f1e-7bf5-4190-a21c-b791cdd7f8eb</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/7337523b-5ba0-49d5-bc4f-5de5ce3495d1</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/3d3c0f9e-e770-4cda-9871-64710a82adec</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/887b4693-e4b4-4e65-b588-8643edef4ff1</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/4ee89655-08c4-41d9-a4e9-41e3a6757274</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/96c9aca5-81b8-4ea5-9399-67e473e84a63</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/c0ea19fd-c29e-4116-80ec-0f05ad38a0c1</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8e4488d2-7193-403d-8a9c-05f8b6a44361</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ac505e86-a528-4bc6-9367-81db923bfd0b</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e8af2179-9b2c-4638-a046-fac7be19c3b3</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/fa697371-5c3b-474f-a55a-a6e0085f894f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/19ac974e-342a-443a-86d8-f6b8e3550d80</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/96881616-f919-4cef-acee-f98f95e01c06</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1bd5363c-f0c3-40a6-a2e1-59ea22d38dd8</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/3914966a-8eae-4f68-8ee5-dd056993389f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/20b1b5ec-4793-4f61-af5c-43f5dfe30b1f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/47b3b045-d2f6-4418-839b-eb7967e08a09</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f0c02950-d105-4e40-a703-c4729642b19c</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/6922c7ed-cd66-49f5-8176-17dfa182db43</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ccb78805-9a29-4a6f-bea7-a378dc3bfc73</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/bc600c07-48d6-4350-9c85-f7b5ad04c8f3</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/82a98713-fd4e-480f-828c-5dac61718b95</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/05e9ac03-bcfc-4097-b853-57018116f18a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/00ab2d2c-3c7d-4c8f-8347-d13291ed0655</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e8ad79a1-69de-49e5-bacd-7efbd0056040</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e5e75bd7-c27e-4b09-98eb-ddf469d64fdc</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9e6f763e-4f47-4693-a3c5-42d6f395a3f3</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/afb64859-4894-4be0-87c9-83fab7bca541</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/dfe70459-386b-4721-ac95-baa842bb1b22</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/6e3ed8e6-8924-468e-ae12-7277e258c009</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/38744326-ac2d-4140-8655-f864ea003df8</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/32a72b57-8c23-49c2-aad5-007365b4bf56</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cfa56d1e-9865-43b5-9077-d968a548986a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1c419f52-c8b4-4d51-a2e0-f4e08e10240a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/0ec71277-b5dd-4c86-aa5a-7d770e533afd</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/039eb64d-880d-429d-b54d-cc15e5ad6930</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a7ec227b-65ee-4c5b-b8ee-d85dd0104a9f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/792efcd0-feb6-4f2c-b58f-96bed33a73d8</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/2468e68e-42f6-4d86-ac14-07b20ac6c657</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cbb6fa3b-88b0-4f55-8452-c3d27c898e95</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/138141a8-cf69-4f73-9181-5f0c377214fa</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a167fc39-8dbf-45d2-9fa7-a704673e1ec0</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/08a9a62a-431f-4637-932c-314aee8dfc26</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/273de75d-e679-40ba-b4f9-ba3ce1da9ecc</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/7c594498-fa73-4108-8733-5df138d0e17b</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5d51e305-2adc-4d25-8337-8baca51fbe82</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a313ab92-6ac3-4d70-af35-c5a9c5d24e8a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9ac7b051-6fc4-44bb-8281-87c671ea96f2</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/645d6b63-31dc-4ea0-a6cb-45a8fce3f3ac</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/83f166df-66e5-40c0-a804-e5c0a1630d8a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/75e9795c-24f7-400f-bad7-2cfba98345ae</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/df9e9782-0c4b-472d-847b-b9be9e959dc3</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8393cae1-6cb3-4b52-8335-33becf649ef3</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e8657e1c-c12f-47d1-981d-d2b818184a4d</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/03fe8436-a905-477d-9d33-5f01c87e8ef4</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cc75dc20-950b-4733-b55d-a914c3645af7</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/803490bb-e90d-4b1b-a96f-3dbb8daf70fa</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/6ccc98a0-525d-46a3-ab98-a77f8c0e6cc3</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e8137347-5e62-4d5f-b6d6-5b28532a2a9e</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d2eafe33-6ba9-4043-9479-f0c6cbc027a9</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b287c10c-31eb-49e1-b434-ddff939d373d</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9da19ff5-e887-431a-ab36-ea6e9afa8c55</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/91a938c1-d9fe-4010-a8a5-f3b2685cb645</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/13cc743e-d795-463e-bf6d-5cdce4f77de9</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f5bb1522-589a-42a5-a3c1-956f2db45e9e</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/c91654fb-66df-4914-8cdc-c3fc68140b2f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/979b9c13-7de5-4a3c-af44-3b0346e65930</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ccb9d7ac-07c4-4227-b8cf-ab7188c5aa96</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/50ef415d-b25a-40c0-a668-c12a5ec8c6c2</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f9ad23de-f853-4a61-a70b-ff83a2f26a39</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/41fcd36b-ae91-45df-a3a1-3e1b0fb0bd6a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a9693340-beeb-457f-bf32-80f69ce68695</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/59fc10c6-e1d4-48b9-b5cb-3d7a00bb7157</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/527e1e97-29e7-437a-a709-30796feb2e27</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/3d03e8d5-849d-4748-b350-a94edcfa7917</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/39de661e-149a-4d64-abc4-79222ec7c5c3</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/73a1792a-3cfb-4c2c-9d81-b92bbe9cb9c8</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9c8c9cfa-9c8f-4d83-afa6-13f74d0474fe</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cd9c7ae8-0805-44d2-809a-0f0e8d6fcfbb</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e16a3699-c586-4f02-affc-e3155ef9a6d4</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b2a360d2-7a28-48de-93af-8a6992feab0f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/710368e2-4945-4e64-96d5-f1e6bd09670c</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a102944d-b59a-4028-a801-9de7f790b617</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/209a564f-d830-4f97-b5fa-2137d762765e</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/15bfa45e-5432-4f5b-a87d-b956bc455bca</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/62f08fd8-9790-40bf-8144-aa0612b84788</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/396b7ec3-a015-4d6e-aa97-e45ad62e8cb8</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/86ecb9fb-cf40-4157-ac7d-7d3a6a1c23ab</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/60ee7982-13a5-4141-8640-c631f5de6559</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/aa464edd-158c-4123-9072-6676cea501fe</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f7f2b9ad-4971-4343-888a-c81627f25433</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d7affe48-7d9c-4687-b63c-5087d95da2ea</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/25add5d7-c7a2-4af8-96bf-2010a23d6c3d</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9cf23ddc-051b-4810-b10a-e9b1b15f70b8</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/c50932b0-b9e8-4532-8edd-aebf710b83a5</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/63ba5ec7-4600-4e76-b092-76216fd43bc9</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9841a082-9be7-4c91-9bd4-2293831fdfe8</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1d67e36a-29f9-4b79-b249-dc18520c56a5</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/369f9620-7f3c-49c3-b605-af42b1b9a3be</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/bc19cdf2-c62e-48bd-8cfa-7807742e0e33</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f44ecf6d-f246-459b-8308-68e5dfc12ff2</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/2b71a277-b8dc-4b19-b20e-393e94b4309f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9ec53b14-e504-4028-9f6f-2ce82e7a09f1</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/c97e27bf-7124-4b4a-bc0e-9f58a4809e0a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/dc5b2fca-ba59-4781-87e8-336211ff5aab</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f838131f-f573-4fcf-ba13-1fd018a87de9</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b7ddf30b-5982-4e9a-bf07-1e6e2b46fd95</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ad55b44e-f29d-4f34-96a1-e49f765379f5</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/3375c2e2-cdc6-4fe9-9876-9331c0367005</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a81635a2-efb2-4c37-ac35-98e748fc2ff8</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a114981f-ee50-402c-8ff9-4296f21f4f82</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/28e45803-f64a-4a2d-9d2c-e03f0d18b04c</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/4cb55bc5-7980-4205-a3ab-65f682c5a52b</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/231b3964-f1ef-4f5a-a8a9-24f2688352e0</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1da5b34e-f511-4f10-9fc3-c589cdb8843e</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/2a4f007d-c8eb-4655-9bcf-c49e6f20bf6f</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/0cbfddba-9f90-442f-bd99-4f1e55923b78</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9403178e-a3be-44da-9c8e-c5d243762b9a</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ccda1528-d115-43c1-8fe9-50d142612f81</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/2167498d-811b-4fe8-9280-a6964d1f0857</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9affca6b-eb33-4681-bb38-12eada989cfa</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/2ab501a4-6515-4094-8eb4-79b7fc13dc6c</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/544252f6-2297-48f3-bc7f-95705a202e1c</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/4ef1855b-85aa-458a-98a4-b3cee87b1e07</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5809d2a9-c781-4e92-969e-c54fbfcabc73</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5914f85d-5bb7-4ad7-9a33-2004ff4b3cbc</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/49cebfbc-7caf-4625-a824-02ad4aff6d25</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/91723c35-e912-4caf-ba62-eeb0ec6c139d</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/98bb97d8-72f8-40c3-bdd9-40fb2464f1f6</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a275ae21-dc3d-4b57-88ad-d94b6227fc51</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/bc9199c8-982c-4fc4-b587-1a44fd6b989d</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/3625022f-e33e-49eb-9ef6-7f42bda889da</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d88e3566-693f-4b1a-b9d4-aa1bdee2d0b8</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/46f7b616-341e-4ef2-a4ee-fd0ac6e27bc4</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/de7b0d93-d51e-49cf-8fe7-aaca3b944f48</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/19c18313-21e6-4325-a65d-d5ff0fad8baa</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/52961b47-e8a8-40a1-a0f2-cc1369c3c86d</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/addf83d5-1894-4107-be21-3e33a01f9640</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/4beeea9a-d871-486e-b300-3aebb54cb86b</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/dfd465d8-14c7-4286-8dde-1ada2476b2df</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/2977ca83-7033-47c8-aab3-4b2fbd48b154</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/639e9865-9a5d-4a00-9429-1831505e8b43</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/51d34b57-bef7-490b-881d-e64ca46a070d</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/fd2763b3-dbd4-4304-8db3-eebd39a7e0dc</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/793ec34f-82e6-44b5-9761-b3fb8167bce4</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/0b8ee02b-5883-4453-aec4-e357af6c97db</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -57,8 +1401,20 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/98c03b97-b61b-4b0e-a811-a616d6ea307d</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/0b8ee02b-5883-4453-aec4-e357af6c97db</loc>
     <lastmod>2026-09-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/793ec34f-82e6-44b5-9761-b3fb8167bce4</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/98c03b97-b61b-4b0e-a811-a616d6ea307d</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -81,103 +1437,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/265afbce-4654-4bda-ac5a-931c7ba3cce0</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/c15fde28-abc9-47e5-9ee2-65de37b7a850</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/2ee8b3d8-fe77-4d32-84bc-316992289656</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/22ae4c58-64bd-4174-979a-3609b291518b</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/cb8a39b2-feb2-4e52-85b3-0f2553da67dd</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b084956d-afca-4738-bb5e-5656c8321e1d</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/4b1e418f-7078-4498-9d26-af78642c7cc6</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8031babf-3d08-495a-bdf7-eef4767df685</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ba5f525b-7d5f-4437-a9c6-cfa1d244f284</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/20a45e86-2852-48e8-8ea0-8b5c4a93f667</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/9ac63ba6-2762-4ec7-92ee-8e0421bf14db</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/9bf97fdc-6e96-4566-b600-fc70a380c442</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/48da492e-18f6-4dfa-89d5-f629489a92c1</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/57535daf-1820-48f7-b2ef-bf132ce47261</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8fe6fbd4-7e01-4475-9398-e15d62665d63</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/13eb07cc-5bb7-4cee-b87f-ffb04a36aaa3</loc>
-    <lastmod>2026-09-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/7191b279-6894-43cc-9f2c-e840a642054a</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/8b9cadb0-f542-4004-b453-495fdbc021ef</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -189,38 +1449,110 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/01cc4af1-d368-4b45-8b36-43f25436b588</loc>
-    <lastmod>2026-09-11</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/7191b279-6894-43cc-9f2c-e840a642054a</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/b241a196-bca1-4be0-b543-b1a29951ad4f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8fe6fbd4-7e01-4475-9398-e15d62665d63</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/48da492e-18f6-4dfa-89d5-f629489a92c1</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9ac63ba6-2762-4ec7-92ee-8e0421bf14db</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/20a45e86-2852-48e8-8ea0-8b5c4a93f667</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8031babf-3d08-495a-bdf7-eef4767df685</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ba5f525b-7d5f-4437-a9c6-cfa1d244f284</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8b9cadb0-f542-4004-b453-495fdbc021ef</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/2ee8b3d8-fe77-4d32-84bc-316992289656</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/384ec74c-45ba-4704-a172-61eca7b0f7fe</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/c15fde28-abc9-47e5-9ee2-65de37b7a850</loc>
+    <lastmod>2026-09-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/9ec959e0-14cb-4105-acdb-a7a5ceb88ff0</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/265afbce-4654-4bda-ac5a-931c7ba3cce0</loc>
+    <lastmod>2026-09-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/53fef274-51f1-423c-9624-ae750fabbda3</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/22ae4c58-64bd-4174-979a-3609b291518b</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cb8a39b2-feb2-4e52-85b3-0f2553da67dd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b084956d-afca-4738-bb5e-5656c8321e1d</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/4b1e418f-7078-4498-9d26-af78642c7cc6</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/13eb07cc-5bb7-4cee-b87f-ffb04a36aaa3</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9bf97fdc-6e96-4566-b600-fc70a380c442</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/57535daf-1820-48f7-b2ef-bf132ce47261</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -441,61 +1773,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/97e9ca3e-a58d-4e16-94f7-90b2f8e3bbff</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/53fef274-51f1-423c-9624-ae750fabbda3</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/d2f11d72-d443-484c-b3b8-119d243f5631</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/9ec959e0-14cb-4105-acdb-a7a5ceb88ff0</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/c16f0019-efa9-41a1-a379-672e5761edd9</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/58aad25c-90a3-4950-8395-be3509c3bf19</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/80fe9119-424d-4795-bebb-d0cd00307d83</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/173f8bc8-aac6-4b42-ba92-be85be5c72a9</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/4f1ee484-6ceb-4ac1-a8e8-fc5df944ca67</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/294b3790-3931-4da6-b9e0-65b0a8b648e3</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/5edb7392-4497-4660-8833-6a3623cd9319</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/cb966f6f-8a2f-4f01-8632-d364f2bcb35c</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/384ec74c-45ba-4704-a172-61eca7b0f7fe</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -741,6 +2031,66 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cb966f6f-8a2f-4f01-8632-d364f2bcb35c</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/5edb7392-4497-4660-8833-6a3623cd9319</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/294b3790-3931-4da6-b9e0-65b0a8b648e3</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/4f1ee484-6ceb-4ac1-a8e8-fc5df944ca67</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/173f8bc8-aac6-4b42-ba92-be85be5c72a9</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/80fe9119-424d-4795-bebb-d0cd00307d83</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/58aad25c-90a3-4950-8395-be3509c3bf19</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/c16f0019-efa9-41a1-a379-672e5761edd9</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d2f11d72-d443-484c-b3b8-119d243f5631</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/97e9ca3e-a58d-4e16-94f7-90b2f8e3bbff</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/1e3b0cff-e4ff-4f87-8ac9-67c7e8fec3b3</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -748,24 +2098,18 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/def368d3-68a9-492d-89c5-20524c15de43</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/9d93b0ae-01d9-4e20-8762-1edbbe9290f1</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/7a8d1fc2-6f47-4ce0-8f31-83ad2a1df4fd</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e3d07932-fb2b-42ad-abf6-5b0bfd21afab</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/fefdbb73-a34c-458b-a465-4adca974d08e</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -802,12 +2146,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/b3bfa8f2-c0f0-40a1-b32b-fd60b34d87be</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/fefdbb73-a34c-458b-a465-4adca974d08e</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -856,12 +2194,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/38ac1036-4af6-4dbd-990f-a4ea5d2edc64</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/a98efa4a-2bcf-4a7c-b332-648d7da29118</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -916,12 +2248,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/b3f69180-e047-4509-a3da-51a5787242ca</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/802a1774-e6e4-46c6-a22d-b74c1fae72c1</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1023,6 +2349,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a98efa4a-2bcf-4a7c-b332-648d7da29118</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/57dd8bab-378f-4bce-a03e-5b27feb37988</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -1041,14 +2373,20 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b764099b-e2b5-4f29-93f9-b02ea4c8651e</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/7a8d1fc2-6f47-4ce0-8f31-83ad2a1df4fd</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/4818ccef-f0b6-421f-8fdf-ef92d0535bbc</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/802a1774-e6e4-46c6-a22d-b74c1fae72c1</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e3d07932-fb2b-42ad-abf6-5b0bfd21afab</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1059,19 +2397,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/3686f96c-e4da-4db4-afe8-37a1187a91dd</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/1a7288e1-eba8-4940-b638-6176612d905e</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/5eedab80-e78c-439b-8770-4c2fa308a529</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1095,12 +2421,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b6ea699f-5bcf-4bf5-bb11-a5fc5013df9f</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/3dc109a5-6363-45b8-8d6d-005f216fbb90</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -1113,13 +2433,25 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/2dec7170-8ea6-4e17-a93e-880c9e136f51</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/b764099b-e2b5-4f29-93f9-b02ea4c8651e</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/d1df191a-f53d-4b87-b95c-c65c65d66054</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/2dec7170-8ea6-4e17-a93e-880c9e136f51</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b6ea699f-5bcf-4bf5-bb11-a5fc5013df9f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/4818ccef-f0b6-421f-8fdf-ef92d0535bbc</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1131,110 +2463,62 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e2b49f3b-f0f3-4691-b376-fd8e5110b9cb</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/52787791-3695-4c73-a398-26c8814a63d6</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/fec463c7-8bb3-4f51-8018-c5543fe19991</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/2d09b74c-1327-49b1-a9fd-62f29b57a7f9</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/4338e3e6-7794-4ea9-88f6-5cd04f8ffe1c</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/00cbe8c1-bba7-4074-8128-d3e5011be5d8</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/03cd941b-bd7f-43ce-b6f9-06cb2f11c44c</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/6e517148-b5b6-44f5-bd7e-cb243503d40d</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/46fb9eb7-c96c-4158-a051-74913b90e4c2</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/7419bfe5-cd5c-4b42-a070-9befb0178fec</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/d4096a3b-ca96-4e91-9360-466cf994f099</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/6e517148-b5b6-44f5-bd7e-cb243503d40d</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/4481e2ae-73e5-4181-9dc1-36bcabc748a4</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/46fb9eb7-c96c-4158-a051-74913b90e4c2</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/1f9dcdb8-398b-4a3a-b48c-66d7d22a905c</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/6266e5e8-d7b7-40d7-adbe-e6b5f682a26d</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/03cd941b-bd7f-43ce-b6f9-06cb2f11c44c</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/8d8d946d-eaf7-4d99-9c3f-11516013077e</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/64cc2640-6c48-4485-82fa-126577eba427</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/21f358dc-0847-4671-a85b-153c621c4785</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/4d45817d-4e25-4af2-86b8-c025ac831bdc</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/54057696-5ae4-4b08-a71f-84ad2540762f</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/1364cabf-a3f4-4e55-9662-a1f0c4ed7a55</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1281,44 +2565,38 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/1364cabf-a3f4-4e55-9662-a1f0c4ed7a55</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/cd184c8e-87d3-4496-b952-584039cdeefe</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/4fcdfdf7-599d-4deb-a77b-44b9ea5f4e84</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/21f358dc-0847-4671-a85b-153c621c4785</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/832039e6-4c95-4af5-b703-6e2bb15db234</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/62ef829b-a208-4286-b02a-8b5ebf1a39e5</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/832039e6-4c95-4af5-b703-6e2bb15db234</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/4fcdfdf7-599d-4deb-a77b-44b9ea5f4e84</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cd184c8e-87d3-4496-b952-584039cdeefe</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/462b5c30-b771-4ba6-a9bb-a4f2decf23ac</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e7821a89-6f60-40a4-a983-73ee0d749b60</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1330,30 +2608,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/96e8ad88-5a6c-407b-8a0c-e1ce7b481e2d</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e7821a89-6f60-40a4-a983-73ee0d749b60</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/cbefc26c-225a-4514-ac1d-828498fe1819</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/48434bde-6900-46a4-ad8e-0acb0785118b</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/eef9481c-7bd3-449a-94ca-cc441cf9ca81</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1437,30 +2691,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/4f248b4f-7b57-4276-b2d0-3f8f4e27d334</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/7f5acd47-e64e-41c8-9ff2-9f839c868bee</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/89a52a17-c4c1-42af-9dbc-0603173732d2</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/475ebd67-24b3-4cd0-ad77-b2e7d3f0c620</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/3ceb4e7c-a068-4db0-a058-35fd66ccc46a</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -1497,20 +2727,20 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/44b7ac0c-2a82-4676-a1c2-a7211b62d93b</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/11ddd397-13b6-4a46-8de7-e732990088b6</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/cbb4b3db-47a7-4ed1-8c3a-d3893607956f</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/4f248b4f-7b57-4276-b2d0-3f8f4e27d334</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/7f5acd47-e64e-41c8-9ff2-9f839c868bee</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1534,12 +2764,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/18c082cc-ada3-4512-b5ba-6b137aaf0a02</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/271f92a7-c5ba-4809-8299-2c74d172d7a9</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1617,19 +2841,61 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/eef9481c-7bd3-449a-94ca-cc441cf9ca81</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/271f92a7-c5ba-4809-8299-2c74d172d7a9</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cbb4b3db-47a7-4ed1-8c3a-d3893607956f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/48434bde-6900-46a4-ad8e-0acb0785118b</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/cbefc26c-225a-4514-ac1d-828498fe1819</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/44b7ac0c-2a82-4676-a1c2-a7211b62d93b</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/475ebd67-24b3-4cd0-ad77-b2e7d3f0c620</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/89a52a17-c4c1-42af-9dbc-0603173732d2</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/2bb8c7f9-8a1a-4c3c-bae4-fb69e50dfb07</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/a1074338-18bd-4ae6-a424-45a332743972</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/440d6733-6ff6-498b-b0b4-565b8fd4fb68</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/af92e6b8-2b54-457f-acb2-545605c5ac88</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1654,12 +2920,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/4ae76d42-16be-4746-83ce-63dfeee2bcc7</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/81e0830e-c512-4ed1-b89f-bfb02c33042f</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1779,12 +3039,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/bc4d2604-625c-48f7-bc2f-f1321e35e30d</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/90cee490-ed2e-481c-b0bc-6dd82d1c0946</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -1863,6 +3117,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/81e0830e-c512-4ed1-b89f-bfb02c33042f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/e5d779c2-1040-4084-81f2-e414c70fdac9</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -1882,12 +3142,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/be7943a5-d1bd-4bd5-ac15-f08bf634c7f2</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/af92e6b8-2b54-457f-acb2-545605c5ac88</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1917,25 +3171,31 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/43e39530-39ee-4a8b-a3bb-2d5deb9b39bd</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/440d6733-6ff6-498b-b0b4-565b8fd4fb68</loc>
     <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a1074338-18bd-4ae6-a424-45a332743972</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/bc4d2604-625c-48f7-bc2f-f1321e35e30d</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/43e39530-39ee-4a8b-a3bb-2d5deb9b39bd</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/900c05fc-4b08-4647-a408-037380c65a13</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e4184920-1432-4882-9643-8dae3d8bf714</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/756fbc18-d12d-4ff2-88e0-e09eb518e4d0</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1995,12 +3255,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/72ba1d7f-ccce-4d8a-982d-0b4fcd427f14</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/fcd98a7c-0fc1-4983-a318-15ad7360c6cf</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2020,18 +3274,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/384e1fd4-1dbd-4ef1-b927-c71bf2b38068</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/36f68648-7208-49c5-aa02-dec1203ff409</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e264b54c-70c5-49a7-9fda-94277c8ea45f</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -2127,24 +3369,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e525114a-c918-4cef-8099-6eb568976d55</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/d6df7d3f-3305-44df-9b2a-e0ee928b7f4f</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/d00b2c15-7d99-45dc-98a9-d4d44eabffdd</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/c7873e57-eef9-4d48-8c7a-e7dbe9df0512</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2205,6 +3429,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/72ba1d7f-ccce-4d8a-982d-0b4fcd427f14</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/fb2b39d2-48de-4899-a854-6cc881231eca</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2213,6 +3443,48 @@
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/40873015-570d-4333-8662-8d06285a225b</loc>
     <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e4184920-1432-4882-9643-8dae3d8bf714</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/756fbc18-d12d-4ff2-88e0-e09eb518e4d0</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d00b2c15-7d99-45dc-98a9-d4d44eabffdd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d6df7d3f-3305-44df-9b2a-e0ee928b7f4f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e525114a-c918-4cef-8099-6eb568976d55</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e264b54c-70c5-49a7-9fda-94277c8ea45f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/36f68648-7208-49c5-aa02-dec1203ff409</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2373,12 +3645,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ea2933a1-2949-481a-8807-e2e4dd7637b1</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/7da4a281-eea8-4528-9a75-2ae7909d9777</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2404,18 +3670,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/9191d44f-2e60-4bc9-9a08-64220624da23</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/42a26e7b-12fb-4d77-a950-22824f33b236</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ad60fb1c-63a5-49c1-ada5-9b75e6c5eebc</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -2517,6 +3771,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ad60fb1c-63a5-49c1-ada5-9b75e6c5eebc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/42a26e7b-12fb-4d77-a950-22824f33b236</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ea2933a1-2949-481a-8807-e2e4dd7637b1</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/f310617c-6197-4dc9-a9cd-ead5ffdc09bc</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2529,13 +3801,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/6861ea2b-792c-48a6-8e51-3940a9757f80</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/4069703f-4ca4-4451-8b27-34331819aa5a</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/f0cbf4e2-7f83-4b10-9c57-556eb305cd07</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/2007936c-e36e-4f97-bd45-bd043dbeb1b0</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9f03a23a-0116-4cf5-ab0f-4dc369b3d41f</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -2655,24 +3933,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/4069703f-4ca4-4451-8b27-34331819aa5a</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/2007936c-e36e-4f97-bd45-bd043dbeb1b0</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/9f03a23a-0116-4cf5-ab0f-4dc369b3d41f</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/7f474ad8-b445-49c2-a5b8-b231f0b8ca38</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2704,12 +3964,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/eb671604-f461-44d7-b38e-439cb1cbb197</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ecff5401-377f-4f71-adca-1ea4c8ae9462</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -2817,6 +4071,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f0cbf4e2-7f83-4b10-9c57-556eb305cd07</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/6861ea2b-792c-48a6-8e51-3940a9757f80</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ecff5401-377f-4f71-adca-1ea4c8ae9462</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/5c5999a9-f859-4a92-a9d4-76733fcafa7d</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -2835,25 +4107,25 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/9ad4d444-a5a2-44b0-af91-87c2342b42f2</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/bad28c95-1fee-4a5e-af8d-7da3179d46e9</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/0ac5f169-0647-4f5d-aca2-6028a7aff415</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d83f0bbb-4f98-45bd-b220-8805009a5a38</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8b5301b6-732a-4149-b406-21c949b3e673</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/933c773d-a068-427f-873a-97781a901e89</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/f7355813-513d-4ece-94e8-19e563e33181</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/97b266d0-e9de-4d91-857d-2ec4b2441587</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -2889,19 +4161,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/15e321db-1811-4cc7-a469-d85063e3917c</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/7d6ab72d-5f9a-47c6-925a-2de8ad01a259</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/2261a572-b143-4fc6-9481-6c5a8cbacbea</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -2925,25 +4185,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/27d629fa-b952-48db-aca3-b693c1b5e2c7</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/703aaac8-3a64-46b0-b6f0-db889b128639</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ba1f88f6-5cc6-4d68-bb76-add50bb183c9</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/092d63ff-3bd3-4ae4-90c3-b101bfe82edc</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3021,6 +4263,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/15e321db-1811-4cc7-a469-d85063e3917c</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/01781f81-0c74-433c-8ce3-05d6432932b0</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -3057,30 +4305,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/97b266d0-e9de-4d91-857d-2ec4b2441587</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/d83f0bbb-4f98-45bd-b220-8805009a5a38</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/fdd97f25-84b2-45f2-837c-19e4058fdc94</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/0ac5f169-0647-4f5d-aca2-6028a7aff415</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/89f4c109-cc8c-4cb5-a6b0-7c425d2c100b</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -3105,19 +4329,49 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/bad28c95-1fee-4a5e-af8d-7da3179d46e9</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/f7355813-513d-4ece-94e8-19e563e33181</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/933c773d-a068-427f-873a-97781a901e89</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8b5301b6-732a-4149-b406-21c949b3e673</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/092d63ff-3bd3-4ae4-90c3-b101bfe82edc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ba1f88f6-5cc6-4d68-bb76-add50bb183c9</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/9ad4d444-a5a2-44b0-af91-87c2342b42f2</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/fdd97f25-84b2-45f2-837c-19e4058fdc94</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/0744c81f-33cb-42d7-bafa-e149d728ebde</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b624a744-0b49-44bb-ba83-0ad7cbb68e99</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3220,12 +4474,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/6e87c681-dcdb-4bc7-b1c3-8fc34646d082</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/2280800b-be6a-45e2-a057-95fc51345405</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3345,12 +4593,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e3989fc9-8222-483f-8a8e-48319d123720</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/aae9d76c-6ff7-41f3-ae10-c0bcae3a46e6</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -3411,6 +4653,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e3989fc9-8222-483f-8a8e-48319d123720</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b624a744-0b49-44bb-ba83-0ad7cbb68e99</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/d6fdf5d4-ef15-4cb0-a805-219d479e723d</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -3423,55 +4677,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/db4b77d8-11a0-4eff-b27c-394151708352</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/a26015b2-2b45-44f2-9849-71bb7c1f44d3</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/a26aaf82-054b-442b-b611-270f3c9649b1</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/60ea3bf6-3d20-4511-9c3a-0303720db614</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/f7262423-24d8-490f-9031-8220fc8f94b0</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8349deea-ac90-4928-acab-9c97c7ba829c</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/7c01642d-d6dc-4b12-84b3-7fff1cddde0e</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8a9978af-6846-4d8d-a880-0e51fc1cc101</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e16d6b36-4936-4809-afbb-48194edc23c9</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3489,55 +4701,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/559f0cb6-d9de-474e-86b1-ab8e684f8328</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/f400b8d6-987b-40cc-89c8-de16f5682874</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/f86ab5a4-00f6-40b2-ba4b-6b85612dde13</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/1618b9db-7a04-43dc-b916-3081b03dc80a</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e6002766-7953-474c-be5a-7e9a0a0dc5be</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/d61220ff-1fe0-4327-bad3-82a7fec27aab</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/446730d5-d83d-455f-b9a2-cb45714754c2</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/e81552a3-3511-4f22-8d2b-0ed8901049b9</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/496d8be6-8c88-488a-ba5c-46037bd91c2c</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3550,48 +4714,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/34229093-0c60-48fe-9874-d36f9d7136d8</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8cd9fab2-bb62-4bbc-929b-56a9077a3546</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ea5788a2-5a98-4798-9e06-d234f64ae4fb</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8b57d5f9-d51b-4fac-b4a8-f8c33eae4463</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/595a37f1-1420-4157-b216-a3f755f13173</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/f6cf0bee-6f95-4026-aef8-ec0ac09edd15</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/7ed1e608-5590-41c6-951f-a54b46ae8dbd</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/90b09ac4-8621-4003-89a3-36638a160689</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3639,25 +4761,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/70f0ebf8-96c5-4812-9bf0-08e2fca74602</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b1afbbfb-4bf4-4a99-af11-0912795c6d69</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/8c2e429c-202d-48c8-b58f-725909b310b5</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/6b6076f9-2685-49a1-806d-257e235383bd</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3676,12 +4780,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/a9b8c47d-737d-4b7d-9886-d1049afca496</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/653775c6-f44f-447d-b6a3-af99773f7be8</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3707,6 +4805,138 @@
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/ccf1868b-2551-4fa6-a6cb-a8bf42cadd76</loc>
     <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a26015b2-2b45-44f2-9849-71bb7c1f44d3</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/db4b77d8-11a0-4eff-b27c-394151708352</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/d61220ff-1fe0-4327-bad3-82a7fec27aab</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1618b9db-7a04-43dc-b916-3081b03dc80a</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/653775c6-f44f-447d-b6a3-af99773f7be8</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/6b6076f9-2685-49a1-806d-257e235383bd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b1afbbfb-4bf4-4a99-af11-0912795c6d69</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/70f0ebf8-96c5-4812-9bf0-08e2fca74602</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/90b09ac4-8621-4003-89a3-36638a160689</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f6cf0bee-6f95-4026-aef8-ec0ac09edd15</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/595a37f1-1420-4157-b216-a3f755f13173</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8b57d5f9-d51b-4fac-b4a8-f8c33eae4463</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/ea5788a2-5a98-4798-9e06-d234f64ae4fb</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8cd9fab2-bb62-4bbc-929b-56a9077a3546</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e81552a3-3511-4f22-8d2b-0ed8901049b9</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f86ab5a4-00f6-40b2-ba4b-6b85612dde13</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f400b8d6-987b-40cc-89c8-de16f5682874</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/e16d6b36-4936-4809-afbb-48194edc23c9</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8a9978af-6846-4d8d-a880-0e51fc1cc101</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/7c01642d-d6dc-4b12-84b3-7fff1cddde0e</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8349deea-ac90-4928-acab-9c97c7ba829c</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/60ea3bf6-3d20-4511-9c3a-0303720db614</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3766,18 +4996,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/d93e3345-6207-4a94-80dc-e1b3f27cc1fb</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ffac016c-16a5-4ae5-9f7f-aeda401a523c</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b6ca1853-6413-41e9-a01a-ad67a1edffe6</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3855,55 +5073,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/601b4fca-41e0-4538-8e63-c1e805ecaf6d</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b823922f-b10e-4f73-afb1-88b6b3222557</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/14d08424-b0b2-4e06-832a-190525e47fad</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/647b17c9-3ed7-4ea7-b16b-bc0b6b63a27f</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/1138bcf3-ae6f-47e4-9bdb-5199b8d4e018</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/f37eb14f-176c-4b2a-a704-ec51c63692b8</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/7ca6ce0f-f8fb-4a5c-b896-94f902b53419</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/8dab4582-2a01-46bc-9df5-e4759136aee7</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/6f6b9184-15ef-4488-95f5-a4d0926c79db</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3928,18 +5098,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/8282de94-9f50-4625-a5f5-d3632afdcc80</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/a25d9a02-adf7-46d4-a564-489868020b2b</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/1ef8ce9f-e24e-4842-afc6-a6a27538c8f1</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3975,20 +5133,68 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/481e9054-21ae-407e-ae6c-c076061133c7</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/8e4fc453-b654-4426-bbc0-1a322546f528</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://policebrutalitytracker.co.ke/case/a25d9a02-adf7-46d4-a564-489868020b2b</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/647b17c9-3ed7-4ea7-b16b-bc0b6b63a27f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://policebrutalitytracker.co.ke/case/d37a1090-36f8-48db-aa1b-52350f685b43</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/481e9054-21ae-407e-ae6c-c076061133c7</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/1ef8ce9f-e24e-4842-afc6-a6a27538c8f1</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/b823922f-b10e-4f73-afb1-88b6b3222557</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/6f6b9184-15ef-4488-95f5-a4d0926c79db</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/7ca6ce0f-f8fb-4a5c-b896-94f902b53419</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/f37eb14f-176c-4b2a-a704-ec51c63692b8</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/8dab4582-2a01-46bc-9df5-e4759136aee7</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3999,14 +5205,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/947dc145-1fec-46c3-9dbe-9f74d5e1ecce</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/f5ab7ad9-59e3-42f9-900b-68b16d4f32d2</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/3c225886-96d6-4d21-9cb2-d1dd1641a4f3</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -4047,18 +5247,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/02ada054-ba91-4cc3-a6c7-e4fee12a5e28</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/3dce01e0-1232-4da9-b6a6-d15e350e4723</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/e869f3a3-1930-461c-ab02-4402339caf8d</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -4077,19 +5265,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/616778e1-1bd6-4cdf-a684-b72e0849030c</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/3c1a59e8-3bb9-4a0c-ab40-11de403eda87</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/7df3e29c-ce24-4b98-8b9f-fd6b143bcb09</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -4119,24 +5295,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/eb303f9b-d05e-44e1-b2aa-6491f1c41dd0</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/15069924-2d66-434a-ad88-99fd65b24d49</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ef453515-2826-4035-93d3-87bb7b379bfe</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/edeca760-b737-4ad6-841d-39ae591569f9</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -4161,12 +5319,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/796e2f5a-cfb4-4223-bd93-35bc25673f21</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/2db8d7a1-36fc-4f49-9669-891e55dfc4cd</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -4179,14 +5331,32 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/3c225886-96d6-4d21-9cb2-d1dd1641a4f3</loc>
+    <loc>https://policebrutalitytracker.co.ke/case/414b4102-eb72-4dd9-aff2-dcca81c909d0</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/414b4102-eb72-4dd9-aff2-dcca81c909d0</loc>
-    <lastmod>2026-09-06</lastmod>
+    <loc>https://policebrutalitytracker.co.ke/case/ef453515-2826-4035-93d3-87bb7b379bfe</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/15069924-2d66-434a-ad88-99fd65b24d49</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/eb303f9b-d05e-44e1-b2aa-6491f1c41dd0</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/02ada054-ba91-4cc3-a6c7-e4fee12a5e28</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -4227,12 +5397,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b09d81e2-c642-4735-8c14-6b8dff0aee4d</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/678e60a3-b852-483c-a159-0acf295c407d</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -4240,12 +5404,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/605c4656-9d53-4222-9fba-c3e1724105c0</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/2d082f26-3b15-4ff4-ab32-bd782c841116</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -4449,19 +5607,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ef82b4bb-32b0-40b1-be40-12a013464874</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/63ae166b-2621-4cfd-a868-97b533aae08a</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/affda318-15d2-4864-8397-c3d76bc2177d</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -4605,18 +5751,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/065ff2ad-db6a-4f15-b99f-4b17c8cdaf2e</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/919307d3-9a36-4b65-abd1-5b0d7c4abe3f</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/5ce49c61-b931-440c-b5b2-c4c24f97de19</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -4649,6 +5783,18 @@
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/6a566470-3540-4506-b229-76eadf5074b8</loc>
     <lastmod>2026-09-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/919307d3-9a36-4b65-abd1-5b0d7c4abe3f</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/case/065ff2ad-db6a-4f15-b99f-4b17c8cdaf2e</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -4713,12 +5859,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/5bc32687-5d46-4a33-bedb-0d266c2c0443</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/50c1ee8c-24b2-4a1e-96b6-3e59e6344fd9</loc>
     <lastmod>2026-03-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -4732,12 +5872,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/1885c074-a47f-4e1e-b04b-e8b1a64a078e</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ff7df04e-c25c-4924-ae5a-d14b33ad9cbd</loc>
     <lastmod>2026-03-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -4768,18 +5902,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/7b42b5a4-0439-4055-bc2f-71efb0787419</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/83bd9479-a171-42d0-a45e-1dfdfa88ac97</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/3253013a-7152-440f-bcc3-6b2229fcae62</loc>
     <lastmod>2026-03-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -4905,18 +6027,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/b08055f8-1665-46a8-b406-0dbd3b418a28</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/ee481209-ecb7-42a8-9aab-d41e3eabbaa6</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/0bc3c93f-c851-43cb-a1b3-d4c3b43ea2b4</loc>
     <lastmod>2026-03-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -4971,12 +6081,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://policebrutalitytracker.co.ke/case/6a9c8da9-c99c-4c2e-ab9b-462af4e5de31</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://policebrutalitytracker.co.ke/case/2dd47282-b0b7-42f0-a8be-1d8210f930d4</loc>
     <lastmod>2026-03-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -4996,18 +6100,6 @@
   </url>
   <url>
     <loc>https://policebrutalitytracker.co.ke/case/858cf403-7641-4f06-bed3-a3259e2f2774</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/9d60e20f-c7ea-486e-8a04-178ef86659e7</loc>
-    <lastmod>2026-03-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://policebrutalitytracker.co.ke/case/5b827e72-06f4-41f9-9e0f-7fdb0536e0dc</loc>
     <lastmod>2026-03-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -5196,6 +6288,84 @@
         <news:language>en</news:language>
       </news:publication>
       <news:publication_date>2026-09-11</news:publication_date>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/news/8e516329-f7ef-4062-9b37-4794b7c48203</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <news:news>
+      <news:publication>
+        <news:name>PoliceBrutalityTracker</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07</news:publication_date>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/news/bd8c0eed-9e86-4699-a093-d0590ba6f593</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <news:news>
+      <news:publication>
+        <news:name>PoliceBrutalityTracker</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07</news:publication_date>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/news/5e42d543-85cf-41d9-adfa-87e6bbb14139</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <news:news>
+      <news:publication>
+        <news:name>PoliceBrutalityTracker</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07</news:publication_date>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/news/7dba738a-7623-4f10-82f5-3edcbc27bedd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <news:news>
+      <news:publication>
+        <news:name>PoliceBrutalityTracker</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07</news:publication_date>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/news/0fa34958-9064-4c16-9810-796ec0bffa86</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <news:news>
+      <news:publication>
+        <news:name>PoliceBrutalityTracker</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07</news:publication_date>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://policebrutalitytracker.co.ke/news/c94b372a-80d0-451e-959e-8bf870617e52</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <news:news>
+      <news:publication>
+        <news:name>PoliceBrutalityTracker</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07</news:publication_date>
     </news:news>
   </url>
 </urlset>

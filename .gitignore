@@ -25,6 +25,7 @@ dist-ssr
 
 # Security - Do not commit sensitive docs
 docs/SECURITY.md
+docs/PROJECT_AUDIT.md
 .env
 .env.local
 .env.production

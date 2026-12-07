@@ -1,3 +1,5 @@
+import { kenyanCounties } from '@/data/mockData';
+
 /**
  * Utility functions for normalizing county names to handle variations
  * and ensure consistent data aggregation across the application
@@ -7,67 +9,41 @@
  * Normalize county names to handle common variations
  * This ensures that "Nairobi", "Nairobi City", "Nairobi County" are all treated as "Nairobi"
  */
+// Compare county names ignoring case, spaces, hyphens and apostrophes, so
+// "uasin gishu", "Trans-Nzoia" and "Elgeyo Marakwet" all find their county.
+const countyKey = (name: string) => name.toLowerCase().replace(/[^a-z]/g, '');
+const CANONICAL_COUNTIES = new Map(kenyanCounties.map((c) => [countyKey(c), c]));
+
+// Towns and other names that sometimes arrive in the county field
+const TOWN_TO_COUNTY: Record<string, string> = {
+  nairobicity: 'Nairobi',
+  nairobicounty: 'Nairobi',
+  nairobimetropolitan: 'Nairobi',
+  mombasacity: 'Mombasa',
+  mombasaisland: 'Mombasa',
+  kisumucity: 'Kisumu',
+  nakurutown: 'Nakuru',
+  eldoret: 'Uasin Gishu',
+  thika: 'Kiambu',
+  kitale: 'Trans Nzoia',
+  malindi: 'Kilifi',
+  moyale: 'Marsabit',
+};
+
+/**
+ * Map any spelling of a county to its canonical name from `kenyanCounties`.
+ * Returns 'Unknown County' for missing or placeholder values.
+ */
 export const normalizeCountyName = (county: string | null | undefined): string => {
-  if (!county) return 'Unknown County';
-  
-  const normalized = county.trim();
-  
-  // Handle Nairobi variations
-  if (normalized.toLowerCase().includes('nairobi')) {
-    return 'Nairobi';
-  }
-  
-  // Handle Mombasa variations
-  if (normalized.toLowerCase().includes('mombasa')) {
-    return 'Mombasa';
-  }
-  
-  // Handle Kisumu variations
-  if (normalized.toLowerCase().includes('kisumu')) {
-    return 'Kisumu';
-  }
-  
-  // Handle other common variations and city-to-county mappings
-  const countyMappings: { [key: string]: string } = {
-    // Nairobi variations
-    'nairobi city': 'Nairobi',
-    'nairobi county': 'Nairobi',
-    'nairobi metropolitan': 'Nairobi',
-    
-    // Mombasa variations
-    'mombasa city': 'Mombasa',
-    'mombasa county': 'Mombasa',
-    'mombasa island': 'Mombasa',
-    
-    // Kisumu variations
-    'kisumu city': 'Kisumu',
-    'kisumu county': 'Kisumu',
-    
-    // Other major cities to their counties
-    'nakuru town': 'Nakuru',
-    'eldoret': 'Uasin Gishu',
-    'thika': 'Kiambu',
-    'machakos town': 'Machakos',
-    'kitale': 'Trans Nzoia',
-    'malindi': 'Kilifi',
-    'lamu town': 'Lamu',
-    'garissa town': 'Garissa',
-    'isiolo town': 'Isiolo',
-    'marsabit town': 'Marsabit',
-    'mandera town': 'Mandera',
-    'wajir town': 'Wajir',
-    'moyale': 'Marsabit',
-    'kakamega town': 'Kakamega',
-    'bungoma town': 'Bungoma',
-    'kericho town': 'Kericho',
-    'bomet town': 'Bomet',
-    'nyeri town': 'Nyeri',
-    'embu town': 'Embu',
-    'meru town': 'Meru'
-  };
-  
-  const lowerNormalized = normalized.toLowerCase();
-  return countyMappings[lowerNormalized] || normalized;
+  const raw = (county || '').trim();
+  if (!raw) return 'Unknown County';
+  const key = countyKey(raw);
+  if (!key || key === 'unknown' || key === 'unknowncounty') return 'Unknown County';
+  const direct = CANONICAL_COUNTIES.get(key) || TOWN_TO_COUNTY[key];
+  if (direct) return direct;
+  // "Kakamega Town", "Nyeri County" and the like
+  const stripped = key.replace(/(county|town|city)$/, '');
+  return CANONICAL_COUNTIES.get(stripped) || raw.replace(/(^|s)S/g, (ch) => ch.toUpperCase());
 };
 
 /**

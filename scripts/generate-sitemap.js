@@ -53,19 +53,27 @@ async function fetchCases() {
   }
 
   try {
-    const { data, error } = await supabase
-      .from('cases')
-      .select('id, updated_at')
-      .neq('status', 'rejected')
-      .order('created_at', { ascending: false });
+    // Supabase caps a single query at 1000 rows, so page through everything.
+    const all = [];
+    const pageSize = 1000;
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await supabase
+        .from('cases')
+        .select('id, updated_at')
+        .neq('status', 'rejected')
+        .order('created_at', { ascending: false })
+        .range(from, from + pageSize - 1);
 
-    if (error) {
-      console.error('❌ Error fetching cases:', error);
-      return [];
+      if (error) {
+        console.error('❌ Error fetching cases:', error);
+        return all;
+      }
+      all.push(...data);
+      if (data.length < pageSize) break;
     }
 
-    console.log(`✅ Fetched ${data.length} cases from database`);
-    return data;
+    console.log(`✅ Fetched ${all.length} cases from database`);
+    return all;
   } catch (err) {
     console.error('❌ Error:', err);
     return [];

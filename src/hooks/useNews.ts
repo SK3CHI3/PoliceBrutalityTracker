@@ -18,6 +18,21 @@ export interface NewsArticle {
   isAiGenerated?: boolean;
 }
 
+export interface CreateNewsData {
+  title: string;
+  content: string;
+  excerpt?: string;
+  category?: string;
+  status?: 'draft' | 'published' | 'archived';
+  featured_image_url?: string;
+  author?: string;
+  tags?: string[];
+}
+
+export interface UpdateNewsData extends Partial<CreateNewsData> {
+  id: string;
+}
+
 // Row shape from database
 interface NewsArticleRow {
   id: string;

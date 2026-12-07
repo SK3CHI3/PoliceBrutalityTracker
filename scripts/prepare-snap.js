@@ -39,7 +39,7 @@ async function generateSnapConfig() {
     }
 
     // Generate URLs for recent case pages only
-    const caseUrls = cases.map(c => `/cases/${c.id}`);
+    const caseUrls = cases.map(c => `/case/${c.id}`);
     
     // Static pages
     const staticPages = [

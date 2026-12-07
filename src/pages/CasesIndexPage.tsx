@@ -1,270 +1,233 @@
-import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { MapPin, Calendar, AlertCircle, Search, X } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Search } from 'lucide-react';
 import { useCases } from '@/hooks/useCases';
 import { normalizeCountyName } from '@/utils/countyNormalization';
-import { kenyanCounties, caseTypes } from '@/data/mockData';
+import { kenyanCounties } from '@/data/mockData';
 import SEOHead from '@/components/SEOHead';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
+import {
+  CASE_GROUPS,
+  CASE_TYPES,
+  CASE_TYPE_ORDER,
+  caseGroup,
+  caseTypeLabel,
+  displayName,
+  formatCaseDate,
+  formatPlace,
+} from '@/lib/caseTypes';
+import { Case } from '@/types';
+
+const PAGE = 100;
+
+const fieldClass =
+  'h-10 w-full rounded border border-input bg-card px-3 text-sm text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none';
 
 const CasesIndexPage = () => {
-  const { data: cases, isLoading } = useCases();
+  const { data: cases, isLoading, error, refetch } = useCases();
+  const [params, setParams] = useSearchParams();
+  const [limit, setLimit] = useState(PAGE);
 
-  const [search, setSearch] = useState('');
-  const [selectedCounty, setSelectedCounty] = useState<string>('all');
-  const [selectedType, setSelectedType] = useState<string>('all');
-  const [dateFrom, setDateFrom] = useState('');
-  const [dateTo, setDateTo] = useState('');
+  const search = params.get('q') || '';
+  const county = params.get('county') || '';
+  const type = params.get('type') || '';
+  const from = params.get('from') || '';
+  const to = params.get('to') || '';
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
+  const setParam = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
+    setLimit(PAGE);
   };
 
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'death': return 'bg-red-600 text-white';
-      case 'assault': return 'bg-orange-600 text-white';
-      case 'harassment': return 'bg-yellow-600 text-white';
-      case 'unlawful_arrest': return 'bg-purple-600 text-white';
-      case 'abduction': return 'bg-violet-600 text-white';
-      default: return 'bg-gray-600 text-white';
+  const filtered = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    return (cases || [])
+      .filter((c) => {
+        const matchesSearch =
+          !q ||
+          c.victimName?.toLowerCase().includes(q) ||
+          c.location?.toLowerCase().includes(q) ||
+          c.county?.toLowerCase().includes(q) ||
+          c.description?.toLowerCase().includes(q);
+        const matchesCounty = !county || normalizeCountyName(c.county) === county;
+        const matchesType = !type || c.type === type;
+        const matchesFrom = !from || (c.date && c.date >= from);
+        const matchesTo = !to || (c.date && c.date <= to);
+        return matchesSearch && matchesCounty && matchesType && matchesFrom && matchesTo;
+      })
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  }, [cases, search, county, type, from, to]);
+
+  // Group the visible rows by year — the register is chronological
+  const byYear = useMemo(() => {
+    const groups: { year: string; rows: Case[] }[] = [];
+    for (const c of filtered.slice(0, limit)) {
+      const year = c.date ? c.date.slice(0, 4) : 'Date unknown';
+      const last = groups[groups.length - 1];
+      if (last && last.year === year) last.rows.push(c);
+      else groups.push({ year, rows: [c] });
     }
-  };
+    return groups;
+  }, [filtered, limit]);
 
-  const filteredCases = useMemo(() => {
-    if (!cases) return [];
-
-    return cases.filter(c => {
-      const q = search.toLowerCase();
-      const matchesSearch = !q ||
-        c.victimName?.toLowerCase().includes(q) ||
-        c.location?.toLowerCase().includes(q) ||
-        c.county?.toLowerCase().includes(q) ||
-        c.description?.toLowerCase().includes(q);
-
-      const normalizedCounty = normalizeCountyName(c.county);
-      const matchesCounty = selectedCounty === 'all' || normalizedCounty === selectedCounty;
-
-      const matchesType = selectedType === 'all' || c.type === selectedType;
-
-      const matchesFrom = !dateFrom || c.date >= dateFrom;
-      const matchesTo = !dateTo || c.date <= dateTo;
-
-      return matchesSearch && matchesCounty && matchesType && matchesFrom && matchesTo;
-    });
-  }, [cases, search, selectedCounty, selectedType, dateFrom, dateTo]);
-
-  const hasFilters = search || selectedCounty !== 'all' || selectedType !== 'all' || dateFrom || dateTo;
-
-  const clearFilters = () => {
-    setSearch('');
-    setSelectedCounty('all');
-    setSelectedType('all');
-    setDateFrom('');
-    setDateTo('');
-  };
+  const hasFilters = !!(search || county || type || from || to);
 
   return (
     <>
       <SEOHead
-        title="All Police Brutality Cases Database | PoliceBrutalityTracker"
-        description={`Browse ${cases?.length || 'all'} documented police brutality cases across Kenya's 47 counties. Public incident data from multiple sources, centralized.`}
-        keywords="police brutality cases, Kenya database, all cases, incident list, human rights violations, police accountability"
+        title="All documented cases | PoliceBrutalityTracker"
+        description={`A searchable list of ${cases?.length || 'all'} documented cases of police killings, disappearances and abuse across Kenya's 47 counties.`}
+        keywords="police brutality cases, Kenya, case list, police killings, enforced disappearances"
         url="https://policebrutalitytracker.co.ke/cases-index"
       />
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 text-white">
-        {/* Header */}
-        <div className="bg-black/30 backdrop-blur-xl border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 py-8">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">
-              Police Brutality Cases Database
-            </h1>
-            <p className="text-gray-400 text-lg">
-              {cases?.length || 0} documented cases across Kenya's 47 counties
+      <div className="min-h-screen bg-paper text-ink">
+        <SiteHeader />
+
+        <main className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+          <h1 className="text-4xl font-bold tracking-tight font-narrow sm:text-5xl">All cases</h1>
+          <p className="mt-2 text-lg text-ink-muted">
+            {isLoading ? 'Loading…' : `${(cases?.length || 0).toLocaleString()} documented cases, newest first.`}
+          </p>
+
+          <form
+            role="search"
+            onSubmit={(e) => e.preventDefault()}
+            className="mt-8 grid gap-3 border-y border-line py-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]"
+          >
+            <label className="relative">
+              <span className="sr-only">Search cases</span>
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setParam('q', e.target.value)}
+                placeholder="Search names, places, descriptions"
+                className={`${fieldClass} pl-9`}
+              />
+            </label>
+            <label>
+              <span className="sr-only">County</span>
+              <select value={county} onChange={(e) => setParam('county', e.target.value)} className={fieldClass}>
+                <option value="">All counties</option>
+                {kenyanCounties.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="sr-only">What happened</span>
+              <select value={type} onChange={(e) => setParam('type', e.target.value)} className={fieldClass}>
+                <option value="">Every type</option>
+                {CASE_TYPE_ORDER.map((t) => (
+                  <option key={t} value={t}>
+                    {CASE_TYPES[t].label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="sr-only">From date</span>
+              <input type="date" value={from} onChange={(e) => setParam('from', e.target.value)} className={fieldClass} title="From" />
+            </label>
+            <label>
+              <span className="sr-only">To date</span>
+              <input type="date" value={to} onChange={(e) => setParam('to', e.target.value)} className={fieldClass} title="To" />
+            </label>
+          </form>
+
+          <div className="mt-3 flex items-center justify-between text-sm text-ink-muted">
+            <p aria-live="polite">
+              {filtered.length.toLocaleString()} {filtered.length === 1 ? 'case' : 'cases'}
+              {hasFilters && ' match'}
             </p>
+            {hasFilters && (
+              <button
+                onClick={() => {
+                  setParams(new URLSearchParams(), { replace: true });
+                  setLimit(PAGE);
+                }}
+                className="font-semibold text-ink underline underline-offset-4 hover:no-underline"
+              >
+                Clear filters
+              </button>
+            )}
           </div>
-        </div>
 
-        {/* Filters */}
-        <div className="bg-black/20 border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 py-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              {/* Search */}
-              <div className="lg:col-span-2 relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                <Input
-                  placeholder="Search by name, location, county..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="pl-10 bg-black/30 border-white/20 text-white placeholder:text-gray-500 focus:border-red-400"
-                />
-              </div>
-
-              {/* County */}
-              <Select value={selectedCounty} onValueChange={setSelectedCounty}>
-                <SelectTrigger className="bg-black/30 border-white/20 text-white focus:border-red-400">
-                  <SelectValue placeholder="All counties" />
-                </SelectTrigger>
-                <SelectContent className="bg-slate-900 border-white/10">
-                  <SelectItem value="all">All counties</SelectItem>
-                  {kenyanCounties.map(county => (
-                    <SelectItem key={county} value={county}>{county}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              {/* Case Type */}
-              <Select value={selectedType} onValueChange={setSelectedType}>
-                <SelectTrigger className="bg-black/30 border-white/20 text-white focus:border-red-400">
-                  <SelectValue placeholder="All types" />
-                </SelectTrigger>
-                <SelectContent className="bg-slate-900 border-white/10">
-                  <SelectItem value="all">All types</SelectItem>
-                  {caseTypes.map(type => (
-                    <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              {/* Date range */}
-              <div className="flex gap-2">
-                <Input
-                  type="date"
-                  value={dateFrom}
-                  onChange={(e) => setDateFrom(e.target.value)}
-                  className="bg-black/30 border-white/20 text-white focus:border-red-400 text-sm"
-                  title="From date"
-                />
-                <Input
-                  type="date"
-                  value={dateTo}
-                  onChange={(e) => setDateTo(e.target.value)}
-                  className="bg-black/30 border-white/20 text-white focus:border-red-400 text-sm"
-                  title="To date"
-                />
-              </div>
+          {error ? (
+            <div className="py-16 text-center">
+              <p className="font-semibold">The cases couldn't be loaded.</p>
+              <button onClick={() => refetch()} className="mt-3 text-sm font-semibold underline underline-offset-4">
+                Try again
+              </button>
             </div>
-
-            {/* Filter summary + clear */}
-            <div className="flex items-center justify-between mt-3">
-              <p className="text-sm text-gray-400">
-                Showing <span className="text-white font-semibold">{filteredCases.length}</span> of {cases?.length || 0} cases
-              </p>
-              {hasFilters && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={clearFilters}
-                  className="text-gray-400 hover:text-white hover:bg-white/10"
-                >
-                  <X className="w-4 h-4 mr-1" />
-                  Clear filters
-                </Button>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Cases Grid */}
-        <div className="max-w-7xl mx-auto px-4 py-8">
-          {isLoading ? (
-            <div className="text-center py-12">
-              <div className="text-gray-400">Loading cases...</div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredCases.map((caseItem) => (
-                <Link
-                  key={caseItem.id}
-                  to={`/case/${caseItem.id}`}
-                  className="block group"
-                >
-                  <Card className="bg-white/5 border-white/10 hover:bg-white/10 transition-all duration-300 h-full">
-                    <CardContent className="p-6">
-                      {/* Header */}
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex-1">
-                          <h2 className="text-xl font-bold text-white group-hover:text-red-400 transition-colors mb-2 line-clamp-1">
-                            {caseItem.victimName}
-                          </h2>
-                          {caseItem.age && (
-                            <p className="text-sm text-gray-400">Age: {caseItem.age}</p>
-                          )}
-                        </div>
-                        <Badge className={getTypeColor(caseItem.type)}>
-                          {caseItem.type.replace('_', ' ')}
-                        </Badge>
-                      </div>
-
-                      {/* Location */}
-                      <div className="flex items-center gap-2 text-gray-400 mb-3">
-                        <MapPin className="w-4 h-4" />
-                        <span className="text-sm">{caseItem.location}, {caseItem.county}</span>
-                      </div>
-
-                      {/* Date */}
-                      <div className="flex items-center gap-2 text-gray-400 mb-4">
-                        <Calendar className="w-4 h-4" />
-                        <span className="text-sm">{formatDate(caseItem.date)}</span>
-                      </div>
-
-                      {/* Description Preview */}
-                      <p className="text-gray-300 text-sm line-clamp-3 leading-relaxed mb-4">
-                        {caseItem.description}
-                      </p>
-
-                      {/* Footer */}
-                      <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                        <Badge variant="outline" className="border-white/20 text-gray-400">
-                          {caseItem.status}
-                        </Badge>
-                        <span className="text-xs text-gray-500 group-hover:text-red-400 transition-colors">
-                          View Details →
-                        </span>
-                      </div>
-
-                      {/* Community Verification Indicator */}
-                      {caseItem.community_verified && (
-                        <div className="mt-3 flex items-center gap-2 text-xs text-green-400">
-                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          Community Verified
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </Link>
+          ) : isLoading ? (
+            <div className="mt-6 space-y-2" aria-busy="true">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="h-12 animate-pulse rounded bg-line/60" />
               ))}
             </div>
-          )}
-
-          {/* No Cases */}
-          {!isLoading && filteredCases.length === 0 && (
-            <div className="text-center py-12">
-              <AlertCircle className="w-16 h-16 text-gray-500 mx-auto mb-4" />
-              <p className="text-gray-400">
-                {hasFilters ? 'No cases match your filters.' : 'No cases found in the database.'}
-              </p>
-              {hasFilters && (
-                <Button
-                  onClick={clearFilters}
-                  variant="outline"
-                  className="mt-4 border-white/20 text-gray-300 hover:bg-white/10"
+          ) : filtered.length === 0 ? (
+            <p className="py-16 text-center text-ink-muted">No cases match. Try fewer filters or a different search.</p>
+          ) : (
+            <div className="mt-6">
+              {byYear.map(({ year, rows }) => (
+                <section key={year} aria-labelledby={`y-${year}`} className="mb-8">
+                  <h2
+                    id={`y-${year}`}
+                    className="sticky top-14 z-10 border-b-2 border-ink bg-paper/95 py-2 text-2xl font-bold tabular font-narrow backdrop-blur"
+                  >
+                    {year}
+                  </h2>
+                  <ol className="divide-y divide-line">
+                    {rows.map((c) => {
+                      const color = CASE_GROUPS[caseGroup(c.type)].color;
+                      return (
+                        <li key={c.id}>
+                          <Link
+                            to={`/case/${c.id}`}
+                            className="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 py-3 hover:bg-card sm:grid-cols-[7.5rem_1.4fr_1fr_1.2fr] sm:items-baseline sm:px-2"
+                          >
+                            <span className="order-2 text-sm text-ink-muted tabular sm:order-none">
+                              {formatCaseDate(c.date, 'short')}
+                            </span>
+                            <span className="order-1 truncate font-semibold group-hover:underline sm:order-none">
+                              {displayName(c.victimName)}
+                              {c.age ? <span className="font-normal text-ink-muted">, {c.age}</span> : null}
+                            </span>
+                            <span className="order-3 col-span-2 flex items-center gap-2 text-sm sm:order-none sm:col-span-1">
+                              <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} aria-hidden="true" />
+                              {caseTypeLabel(c.type)}
+                            </span>
+                            <span className="order-4 col-span-2 truncate text-sm text-ink-muted sm:order-none sm:col-span-1">
+                              {formatPlace(c.location, c.county)}
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </section>
+              ))}
+              {filtered.length > limit && (
+                <button
+                  onClick={() => setLimit((l) => l + PAGE)}
+                  className="h-11 w-full rounded border border-ink/25 bg-card text-sm font-semibold hover:border-ink"
                 >
-                  Clear filters
-                </Button>
+                  Show {Math.min(PAGE, filtered.length - limit)} more of {(filtered.length - limit).toLocaleString()} remaining
+                </button>
               )}
             </div>
           )}
-        </div>
+        </main>
+
+        <SiteFooter cases={cases} />
       </div>
     </>
   );

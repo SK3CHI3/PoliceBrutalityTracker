@@ -4,8 +4,8 @@
   "description": "Interactive platform mapping incidents of police brutality across Kenya. Justice through visibility and transparency.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#dc2626",
+  "background_color": "#EEF0EF",
+  "theme_color": "#18223A",
   "orientation": "portrait-primary",
   "icons": [
     {

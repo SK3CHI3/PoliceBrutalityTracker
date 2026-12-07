@@ -125,7 +125,7 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 text-white overflow-x-hidden">
+    <div className="admin-scope min-h-screen bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 text-white overflow-x-hidden">
       {/* Floating Navigation Header */}
       <nav className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 bg-black/40 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl max-w-7xl w-full">
         <div className="px-6 lg:px-8">
@@ -622,9 +622,9 @@ const AdminDashboard = () => {
                               </Badge>
                               <Badge
                                 variant="outline"
-                                className={article.source === 'scraped' ? 'border-purple-500 text-purple-400' : 'border-blue-500 text-blue-400'}
+                                className={article.isAiGenerated ? 'border-purple-500 text-purple-400' : 'border-blue-500 text-blue-400'}
                               >
-                                {article.source === 'scraped' ? 'Automated' : 'Admin'}
+                                {article.isAiGenerated ? 'Automated' : 'Admin'}
                               </Badge>
                             </div>
                             <p className="text-gray-300 text-sm mb-2">

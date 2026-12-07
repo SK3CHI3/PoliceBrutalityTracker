@@ -1,28 +1,19 @@
 interface SectionHeadingProps {
-  kicker: string;
   title: string;
   subtitle?: string;
-  align?: 'left' | 'center';
+  /** @deprecated labels above headings were removed from the design */
+  kicker?: string;
+  align?: 'left' | 'center' | 'right';
+  id?: string;
 }
 
-const SectionHeading = ({ kicker, title, subtitle, align = 'left' }: SectionHeadingProps) => {
-  const alignment = align === 'center' ? 'text-center items-center' : 'text-left items-start';
-
-  return (
-    <div className={`flex flex-col gap-4 mb-12 ${alignment}`}>
-      <span className="text-xs font-bold uppercase tracking-[0.25em] text-red-600">
-        {kicker}
-      </span>
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className={`text-lg text-slate-600 leading-relaxed ${align === 'center' ? 'max-w-2xl mx-auto' : 'max-w-2xl'}`}>
-          {subtitle}
-        </p>
-      )}
-    </div>
-  );
-};
+const SectionHeading = ({ title, subtitle, align = 'left', id }: SectionHeadingProps) => (
+  <div className={`mb-10 max-w-3xl ${align === 'center' ? 'mx-auto text-center' : align === 'right' ? 'sm:ml-auto sm:text-right' : ''}`}>
+    <h2 id={id} className="text-3xl font-bold leading-[1.08] tracking-tight font-narrow text-ink text-balance sm:text-[2.6rem]">
+      {title}
+    </h2>
+    {subtitle && <p className={`mt-3 max-w-2xl ${align === 'right' ? 'sm:ml-auto' : ''} text-lg leading-relaxed text-ink-muted text-pretty`}>{subtitle}</p>}
+  </div>
+);
 
 export default SectionHeading;

@@ -5,31 +5,6 @@ const PerformanceOptimizations = () => {
     // Only run on client-side
     if (typeof window === 'undefined') return;
     
-    // Preload critical resources
-    const preloadCriticalResources = () => {
-      // Preload critical fonts
-      const fontLink = document.createElement('link');
-      fontLink.rel = 'preload';
-      fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap';
-      fontLink.as = 'style';
-      document.head.appendChild(fontLink);
-
-      // Preload critical images
-      const criticalImages = [
-        '/og-image.jpg',
-        '/logo.png',
-        '/favicon.svg'
-      ];
-
-      criticalImages.forEach(src => {
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.href = src;
-        link.as = 'image';
-        document.head.appendChild(link);
-      });
-    };
-
     // Optimize images with lazy loading
     const optimizeImages = () => {
       const images = document.querySelectorAll('img[data-src]');
@@ -99,7 +74,6 @@ const PerformanceOptimizations = () => {
     };
 
     // Initialize optimizations
-    preloadCriticalResources();
     optimizeImages();
     addPerformanceMonitoring();
     // Note: Service worker is registered in main.tsx to avoid duplicate registration

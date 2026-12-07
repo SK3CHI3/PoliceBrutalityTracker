@@ -1,15 +1,11 @@
-import { Search, Calendar, BarChart3, TrendingUp, MapPin, AlertTriangle, Sliders, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { Case, FilterState } from '@/types';
-import { kenyanCounties, caseTypes } from '@/data/mockData';
-import { useState, useMemo } from 'react';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { useSidebar } from '@/components/ui/sidebar';
+import { kenyanCounties } from '@/data/mockData';
 import { normalizeCountyName } from '@/utils/countyNormalization';
+import { matchesFilters } from '@/lib/caseFilters';
+import { CASE_GROUPS, CASE_TYPES, CASE_TYPE_ORDER } from '@/lib/caseTypes';
 
 interface DataSidebarProps {
   filters: FilterState;
@@ -19,235 +15,197 @@ interface DataSidebarProps {
   cases: Case[];
 }
 
+export const EMPTY_FILTERS: FilterState = {
+  search: '',
+  counties: [],
+  caseTypes: [],
+  dateRange: { start: '', end: '' },
+};
+
+export function countActiveFilters(f: FilterState): number {
+  return (
+    f.counties.length + f.caseTypes.length + (f.search ? 1 : 0) + (f.dateRange?.start || f.dateRange?.end ? 1 : 0)
+  );
+}
+
+const inputClass =
+  'h-9 w-full rounded border border-input bg-card px-3 text-sm text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none';
+
+function FilterSection({ title, children, aside }: { title: string; children: React.ReactNode; aside?: React.ReactNode }) {
+  return (
+    <section className="border-t border-line px-5 py-4">
+      <div className="mb-3 flex items-baseline justify-between">
+        <h3 className="text-sm font-semibold text-ink">{title}</h3>
+        {aside}
+      </div>
+      {children}
+    </section>
+  );
+}
+
 const DataSidebar = ({ filters, onFiltersChange, filteredCasesCount, totalCasesCount, cases }: DataSidebarProps) => {
   const [countySearch, setCountySearch] = useState('');
-  const isMobile = useIsMobile();
-  const { setOpenMobile } = useSidebar();
 
-  const caseTypeCounts = useMemo(() => {
+  // Each count respects every filter except its own
+  const typeCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const c of cases) if (matchesFilters(c, filters, 'caseTypes')) counts[c.type] = (counts[c.type] || 0) + 1;
+    return counts;
+  }, [cases, filters]);
+
+  const countyCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const c of cases) {
-      counts[c.type] = (counts[c.type] || 0) + 1;
+      if (!matchesFilters(c, filters, 'counties')) continue;
+      const n = normalizeCountyName(c.county);
+      counts[n] = (counts[n] || 0) + 1;
     }
     return counts;
-  }, [cases]);
+  }, [cases, filters]);
 
-  const clearAllFilters = () => {
+  const toggle = (key: 'caseTypes' | 'counties', value: string, on: boolean) =>
     onFiltersChange({
-      search: '',
-      counties: [],
-      caseTypes: [],
-      dateRange: { start: '', end: '' },
+      ...filters,
+      [key]: on ? [...filters[key], value] : filters[key].filter((v) => v !== value),
     });
-    setCountySearch('');
-  };
 
-  const activeFiltersCount = filters.counties.length + filters.caseTypes.length +
-    (filters.search ? 1 : 0) +
-    (filters.dateRange?.start || filters.dateRange?.end ? 1 : 0);
-
-  const filterPercentage = totalCasesCount > 0 ? Math.round((filteredCasesCount / totalCasesCount) * 100) : 0;
+  const active = countActiveFilters(filters);
+  const counties = kenyanCounties
+    .filter((c) => c.toLowerCase().includes(countySearch.toLowerCase()))
+    .sort(
+      (a, b) =>
+        Number(filters.counties.includes(b)) - Number(filters.counties.includes(a)) ||
+        (countyCounts[b] || 0) - (countyCounts[a] || 0) ||
+        a.localeCompare(b)
+    );
 
   return (
-    <div className={`${isMobile ? 'w-screen h-screen max-w-none max-h-none border-none pt-0 pb-0 m-0' : 'w-80 pt-20'} bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 text-white border-r border-white/10 flex flex-col h-full overflow-hidden`}>
-      {/* Header */}
-      <div className="p-6 border-b border-white/10 bg-black/20 backdrop-blur-sm">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-white flex items-center">
-            <Sliders className="w-5 h-5 mr-2 text-red-400" />
-            Filters & Analytics
-          </h2>
-          <div className="flex items-center space-x-2">
-            {activeFiltersCount > 0 && (
-              <Badge className="bg-red-600 text-white">
-                {activeFiltersCount} active
-              </Badge>
-            )}
-            {isMobile && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setOpenMobile(false)}
-                className="h-8 w-8 p-0 text-white hover:bg-white/10 rounded-full"
-                aria-label="Close sidebar"
-              >
-                <X className="w-5 h-5" />
-              </Button>
-            )}
-          </div>
-        </div>
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-black/30 rounded-lg p-3 border border-white/10">
-            <div className="flex items-center justify-between">
-              <BarChart3 className="w-4 h-4 text-blue-400" />
-              <span className="text-xs text-gray-400">Showing</span>
-            </div>
-            <p className="text-lg font-bold text-white">{filteredCasesCount}</p>
-            <p className="text-xs text-gray-400">of {totalCasesCount} cases</p>
-          </div>
-          <div className="bg-black/30 rounded-lg p-3 border border-white/10">
-            <div className="flex items-center justify-between">
-              <TrendingUp className="w-4 h-4 text-green-400" />
-              <span className="text-xs text-gray-400">Filtered</span>
-            </div>
-            <p className="text-lg font-bold text-white">{filterPercentage}%</p>
-            <p className="text-xs text-gray-400">of total data</p>
-          </div>
-        </div>
+    <div className="flex h-full flex-col bg-card text-ink">
+      <div className="px-5 pb-4 pt-5">
+        <p className="text-sm text-ink-muted">Showing</p>
+        <p className="text-3xl font-bold tabular font-narrow leading-tight">
+          {filteredCasesCount.toLocaleString()}
+          <span className="text-base font-medium text-ink-muted"> of {totalCasesCount.toLocaleString()} cases</span>
+        </p>
+        {active > 0 && (
+          <button
+            onClick={() => {
+              onFiltersChange(EMPTY_FILTERS);
+              setCountySearch('');
+            }}
+            className="mt-2 text-sm font-medium text-ink underline underline-offset-4 hover:no-underline"
+          >
+            Clear {active} {active === 1 ? 'filter' : 'filters'}
+          </button>
+        )}
       </div>
-      <ScrollArea className="flex-1 min-h-0">
-        <div className="p-6 space-y-6">
-          {/* Search Filter */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-gray-300 flex items-center">
-              <Search className="w-4 h-4 mr-2" />
-              Search Cases
-            </h3>
-            <Input
-              placeholder="Search by victim name, location..."
+
+      <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
+        <FilterSection title="Search">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint" />
+            <input
+              type="search"
+              aria-label="Search by name, place or description"
+              placeholder="Name, place or description"
               value={filters.search}
               onChange={(e) => onFiltersChange({ ...filters, search: e.target.value })}
-              className="bg-black/30 border-white/20 text-white placeholder:text-gray-400 focus:border-red-400"
+              className={`${inputClass} pl-9`}
             />
           </div>
-          {/* Case Type Filter */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-gray-300 flex items-center">
-              <AlertTriangle className="w-4 h-4 mr-2" />
-              Case Types
-            </h3>
-            <div className="space-y-2">
-              {caseTypes.map((type) => (
-                <div key={type.value} className="flex items-center space-x-3">
+        </FilterSection>
+
+        <FilterSection title="What happened">
+          <ul className="space-y-2">
+            {CASE_TYPE_ORDER.map((type) => {
+              const color = CASE_GROUPS[CASE_TYPES[type].group].color;
+              const id = `type-${type}`;
+              return (
+                <li key={type} className="flex items-center gap-3">
                   <Checkbox
-                    id={type.value}
-                    checked={filters.caseTypes.includes(type.value)}
-                    onCheckedChange={(checked) => {
-                      if (checked) {
-                        onFiltersChange({
-                          ...filters,
-                          caseTypes: [...filters.caseTypes, type.value]
-                        });
-                      } else {
-                        onFiltersChange({
-                          ...filters,
-                          caseTypes: filters.caseTypes.filter(t => t !== type.value)
-                        });
-                      }
-                    }}
-                    className="border-white/30 data-[state=checked]:bg-red-600 data-[state=checked]:border-red-600"
+                    id={id}
+                    checked={filters.caseTypes.includes(type)}
+                    onCheckedChange={(c) => toggle('caseTypes', type, !!c)}
+                  />
+                  <label htmlFor={id} className="flex flex-1 cursor-pointer items-center gap-2 text-sm">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} aria-hidden="true" />
+                    <span className="flex-1">{CASE_TYPES[type].label}</span>
+                    <span className="tabular text-ink-muted">{typeCounts[type] || 0}</span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+        </FilterSection>
+
+        <FilterSection
+          title="County"
+          aside={
+            filters.counties.length > 0 ? (
+              <span className="text-xs text-ink-muted">{filters.counties.length} selected</span>
+            ) : undefined
+          }
+        >
+          <input
+            type="search"
+            aria-label="Find a county"
+            placeholder="Find a county"
+            value={countySearch}
+            onChange={(e) => setCountySearch(e.target.value)}
+            className={`${inputClass} mb-2`}
+          />
+          <ul className="custom-scrollbar max-h-56 space-y-1.5 overflow-y-auto pr-1">
+            {counties.map((county) => {
+              const id = `county-${county}`;
+              const n = countyCounts[county] || 0;
+              return (
+                <li key={county} className="flex items-center gap-3">
+                  <Checkbox
+                    id={id}
+                    checked={filters.counties.includes(county)}
+                    onCheckedChange={(c) => toggle('counties', county, !!c)}
                   />
                   <label
-                    htmlFor={type.value}
-                    className="text-sm text-gray-300 cursor-pointer flex-1 flex items-center justify-between"
+                    htmlFor={id}
+                    className={`flex flex-1 cursor-pointer justify-between text-sm ${n === 0 ? 'text-ink-faint' : ''}`}
                   >
-                    <span>{type.label}</span>
-                    <Badge variant="outline" className="text-xs border-white/20 text-gray-400">
-                      {caseTypeCounts[type.value] || 0}
-                    </Badge>
+                    {county}
+                    <span className="tabular text-ink-muted">{n}</span>
                   </label>
-                </div>
-              ))}
-            </div>
-          </div>
-          {/* County Filter */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-gray-300 flex items-center">
-              <MapPin className="w-4 h-4 mr-2" />
-              Counties
-            </h3>
-            <Input
-              placeholder="Search counties..."
-              value={countySearch}
-              onChange={(e) => setCountySearch(e.target.value)}
-              className="bg-black/30 border-white/20 text-white placeholder:text-gray-400 focus:border-red-400 text-sm"
-            />
-            <div className="max-h-48 overflow-y-auto space-y-2">
-              {kenyanCounties
-                .filter(county =>
-                  county.toLowerCase().includes(countySearch.toLowerCase())
-                )
-                .map((county) => (
-                  <div key={county} className="flex items-center space-x-3">
-                    <Checkbox
-                      id={county}
-                      checked={filters.counties.includes(county)}
-                      onCheckedChange={(checked) => {
-                        if (checked) {
-                          onFiltersChange({
-                            ...filters,
-                            counties: [...filters.counties, county]
-                          });
-                        } else {
-                          onFiltersChange({
-                            ...filters,
-                            counties: filters.counties.filter(c => c !== county)
-                          });
-                        }
-                      }}
-                      className="border-white/30 data-[state=checked]:bg-red-600 data-[state=checked]:border-red-600"
-                    />
-                    <label
-                      htmlFor={county}
-                      className="text-sm text-gray-300 cursor-pointer flex-1"
-                    >
-                      {county}
-                    </label>
-                  </div>
-                ))}
-            </div>
-          </div>
+                </li>
+              );
+            })}
+            {counties.length === 0 && <li className="text-sm text-ink-muted">No county matches “{countySearch}”.</li>}
+          </ul>
+        </FilterSection>
 
-          {/* Date Range Filter */}
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-gray-300 flex items-center">
-              <Calendar className="w-4 h-4 mr-2" />
-              Date Range
-            </h3>
-            <div className="space-y-3">
-              <div>
-                <label className="text-xs text-gray-400 mb-1 block">From</label>
-                <Input
-                  type="date"
-                  value={filters.dateRange?.start || ''}
-                  onChange={(e) => onFiltersChange({
-                    ...filters,
-                    dateRange: { start: e.target.value, end: filters.dateRange?.end || '' }
-                  })}
-                  className="bg-black/30 border-white/20 text-white focus:border-red-400 text-sm"
-                />
-              </div>
-              <div>
-                <label className="text-xs text-gray-400 mb-1 block">To</label>
-                <Input
-                  type="date"
-                  value={filters.dateRange?.end || ''}
-                  onChange={(e) => onFiltersChange({
-                    ...filters,
-                    dateRange: { start: filters.dateRange?.start || '', end: e.target.value }
-                  })}
-                  className="bg-black/30 border-white/20 text-white focus:border-red-400 text-sm"
-                />
-              </div>
-            </div>
+        <FilterSection title="When">
+          <div className="grid grid-cols-2 gap-2">
+            <label className="text-xs text-ink-muted">
+              From
+              <input
+                type="date"
+                value={filters.dateRange?.start || ''}
+                onChange={(e) =>
+                  onFiltersChange({ ...filters, dateRange: { start: e.target.value, end: filters.dateRange?.end || '' } })
+                }
+                className={`${inputClass} mt-1 px-2`}
+              />
+            </label>
+            <label className="text-xs text-ink-muted">
+              To
+              <input
+                type="date"
+                value={filters.dateRange?.end || ''}
+                onChange={(e) =>
+                  onFiltersChange({ ...filters, dateRange: { start: filters.dateRange?.start || '', end: e.target.value } })
+                }
+                className={`${inputClass} mt-1 px-2`}
+              />
+            </label>
           </div>
-
-          {/* Clear Filters */}
-          {activeFiltersCount > 0 && (
-            <div className="pt-4 border-t border-white/10">
-              <Button
-                onClick={clearAllFilters}
-                variant="outline"
-                className="w-full border-white/20 text-gray-300 hover:bg-white/10 hover:text-white"
-              >
-                Clear All Filters
-              </Button>
-            </div>
-          )}
-        </div>
-      </ScrollArea>
+        </FilterSection>
+      </div>
     </div>
   );
 };

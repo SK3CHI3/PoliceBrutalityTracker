@@ -42,11 +42,11 @@ export function useSubmitCase() {
     onSuccess: () => {
       // Invalidate and refetch cases
       queryClient.invalidateQueries({ queryKey: ['cases'] })
-      toast.success('Case submitted successfully! It will be reviewed before being published.')
+      toast.success('Sent for review. We publish cases once they have been checked.')
     },
     onError: (error) => {
       console.error('Error submitting case:', error)
-      toast.error('Failed to submit case. Please try again.')
+      toast.error("Your report wasn't sent. Check your connection and try again — nothing you entered was lost.")
     },
   })
 }

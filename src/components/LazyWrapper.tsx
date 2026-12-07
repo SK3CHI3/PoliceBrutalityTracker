@@ -19,7 +19,6 @@ const LazyWrapper: React.FC<LazyWrapperProps> = ({
 // Lazy load heavy components
 export const LazyMapView = lazy(() => import('./MapView'));
 export const LazyCaseModal = lazy(() => import('./CaseModal'));
-export const LazyNewsDetailModal = lazy(() => import('./NewsDetailModal'));
 export const LazyAdminDashboard = lazy(() => import('../pages/AdminDashboard'));
 
 export default LazyWrapper;

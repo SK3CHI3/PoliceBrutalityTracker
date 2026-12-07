@@ -16,6 +16,7 @@ import { toast } from '@/components/ui/sonner';
 import { toPng } from 'html-to-image';
 import { Case } from '@/types';
 import { normalizeCountyName } from '@/utils/countyNormalization';
+import SectionHeading from './SectionHeading';
 
 interface DataModulesProps {
   cases: Case[] | undefined;
@@ -41,24 +42,25 @@ const norm = (name: string) => name.toLowerCase().replace(/[^a-z]/g, '');
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const heatColor = (count: number) => {
-  if (count <= 0) return '#f1f5f9';
-  if (count === 1) return '#fca5a5';
-  if (count === 2) return '#ef4444';
-  return '#991b1b';
+  if (count <= 0) return '#E3E6E5';
+  if (count === 1) return '#E59A9E';
+  if (count === 2) return '#C0262D';
+  return '#7A1419';
 };
 
 const tooltipStyle = {
-  backgroundColor: '#ffffff',
-  border: '1px solid #fecaca',
-  borderRadius: '12px',
-  color: '#0f172a',
+  backgroundColor: '#F8F9F8',
+  border: '1px solid #D3D8DA',
+  borderRadius: '6px',
+  color: '#18223A',
   fontSize: '13px',
-  boxShadow: '0 10px 30px rgba(15,23,42,0.12)',
+  fontFamily: 'Archivo, sans-serif',
+  boxShadow: '0 8px 24px -8px rgba(24,34,58,0.25)',
 };
 
 /* Inline highlighted number */
 const Num = ({ children }: { children: React.ReactNode }) => (
-  <span className="inline-flex min-w-[2.4rem] items-center justify-center rounded-lg border-2 border-red-300 bg-red-50 px-2 py-0.5 text-red-600 font-black tabular-nums">
+  <span className="font-extrabold text-death tabular">
     {children}
   </span>
 );
@@ -78,15 +80,15 @@ const YearSelect = ({
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
       aria-label="Select year"
-      className="cursor-pointer appearance-none border-b-2 border-dotted border-red-400/80 bg-transparent pr-5 font-bold text-red-600 focus:outline-none"
+      className="cursor-pointer appearance-none border-b-2 border-ink bg-transparent pr-5 font-bold text-ink focus:outline-none"
     >
       {years.map((y) => (
-        <option key={y} value={y} className="bg-white font-bold text-slate-900">
+        <option key={y} value={y} className="bg-card font-bold text-ink">
           {y}
         </option>
       ))}
     </select>
-    <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-red-500" />
+    <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink" />
   </span>
 );
 
@@ -105,15 +107,15 @@ const CountySelect = ({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       aria-label="Select county"
-      className="cursor-pointer appearance-none border-b-2 border-dotted border-red-400/80 bg-transparent pr-5 font-bold text-red-600 focus:outline-none"
+      className="cursor-pointer appearance-none border-b-2 border-ink bg-transparent pr-5 font-bold text-ink focus:outline-none"
     >
       {counties.map((c) => (
-        <option key={c.county} value={c.county} className="bg-white font-bold text-slate-900">
+        <option key={c.county} value={c.county} className="bg-card font-bold text-ink">
           {c.label}
         </option>
       ))}
     </select>
-    <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-red-500" />
+    <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink" />
   </span>
 );
 
@@ -128,20 +130,20 @@ const ShareRow = ({ summary, onDownload }: ShareRowProps) => {
   const copyLink = () => {
     navigator.clipboard
       .writeText(url)
-      .then(() => toast.success('Link copied to clipboard'))
-      .catch(() => toast.error('Could not copy link'));
+      .then(() => toast.success('Link copied.'))
+      .catch(() => toast.error("The link couldn't be copied."));
   };
 
   const open = (href: string) => window.open(href, '_blank', 'noopener');
 
-  const iconBtn = 'rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors';
+  const iconBtn = 'rounded p-1.5 text-ink-muted hover:bg-secondary hover:text-ink';
 
   return (
     <div className="flex items-center justify-between gap-3">
       {onDownload ? (
         <button
           onClick={onDownload}
-          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-ink"
         >
           <Download className="h-3.5 w-3.5" />
           Download graphic
@@ -150,7 +152,7 @@ const ShareRow = ({ summary, onDownload }: ShareRowProps) => {
         <span />
       )}
       <div className="flex items-center gap-0.5">
-        <span className="mr-1 text-[11px] text-slate-400">Share:</span>
+        <span className="mr-1 text-xs text-ink-muted">Share</span>
         <button onClick={copyLink} className={iconBtn} title="Copy link" aria-label="Copy link">
           <Link2 className="h-3.5 w-3.5" />
         </button>
@@ -219,7 +221,7 @@ const downloadCardAsPng = async (
     a.click();
   } catch (e) {
     console.error('Download failed:', e);
-    toast.error('Could not generate image');
+    toast.error("The image couldn't be created. Try again.");
   }
 };
 
@@ -233,32 +235,32 @@ interface MpvCardProps {
 }
 
 const MpvCard = ({ kicker, summary, onDownload, children, cardRef }: MpvCardProps) => (
-  <div ref={cardRef} className="flex flex-col overflow-hidden rounded-2xl border border-red-100 bg-gradient-to-b from-white to-[#FDF8F6] shadow-sm">
+  <div ref={cardRef} className="flex flex-col overflow-hidden rounded-md border border-line bg-card">
     {/* Export-only branding header */}
-    <div className="export-only" style={{ padding: '20px 24px 14px', borderBottom: '2px solid #fecaca' }}>
+    <div className="export-only" style={{ padding: '20px 24px 14px', borderBottom: '1px solid #D3D8DA', background: '#F8F9F8' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <div style={{ width: '5px', height: '28px', background: '#dc2626', borderRadius: '3px', flexShrink: 0 }} />
+        <div style={{ width: '5px', height: '28px', background: '#C0262D', borderRadius: '2px', flexShrink: 0 }} />
         <div>
-          <div style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', lineHeight: 1.2 }}>PoliceBrutalityTracker</div>
-          <div style={{ fontSize: '10px', fontWeight: 600, color: '#dc2626', letterSpacing: '0.08em', marginTop: '1px' }}>PUBLIC DATA, ORGANIZED AND VISUALIZED</div>
+          <div style={{ fontSize: '18px', fontWeight: 800, color: '#18223A', letterSpacing: '-0.01em', lineHeight: 1.2, fontFamily: 'Archivo, sans-serif' }}>PoliceBrutalityTracker</div>
+          <div style={{ fontSize: '11px', fontWeight: 500, color: '#57606B', marginTop: '2px', fontFamily: 'Archivo, sans-serif' }}>Documented police violence in Kenya</div>
         </div>
       </div>
     </div>
 
     <div className="flex-1 p-6 sm:p-7">
-      <div className="mb-4 text-[10px] font-bold uppercase tracking-[0.25em] text-red-600/80">{kicker}</div>
+      <h3 className="mb-3 text-sm font-semibold text-ink-muted">{kicker}</h3>
       {children}
     </div>
 
     {/* Export-only branding footer */}
-    <div className="export-only" style={{ padding: '12px 24px', borderTop: '2px solid #fecaca', background: '#FDF6F4' }}>
+    <div className="export-only" style={{ padding: '12px 24px', borderTop: '1px solid #D3D8DA', background: '#F8F9F8' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>policebrutalitytracker.co.ke</span>
+        <span style={{ fontSize: '12px', fontWeight: 700, color: '#18223A', fontFamily: 'Archivo, sans-serif' }}>policebrutalitytracker.co.ke</span>
       </div>
     </div>
 
     {/* ShareRow - excluded from export */}
-    <div className="no-export border-t border-red-100 bg-[#FDF6F4] px-6 py-3">
+    <div className="no-export border-t border-line px-6 py-2.5">
       <ShareRow summary={summary} onDownload={onDownload} />
     </div>
   </div>
@@ -429,31 +431,33 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
   const daysSuffix = year === currentYear ? 'days so far in' : 'days in';
 
   return (
-    <section id="data" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-[0.25em] text-red-400">
-          The data — live from our database
-        </span>
+    <section id="data" className="py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeading
+          align="center"
+          title="How many people police have killed, and where"
+          subtitle="Every figure here is counted live from the case database. Change the year to look back."
+        />
 
         {isLoading ? (
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="h-[380px] rounded-2xl bg-white/5 animate-pulse" />
+              <div key={i} className="h-[380px] rounded-md bg-line/60 animate-pulse" />
             ))}
           </div>
         ) : (
           <>
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
             {/* Left column */}
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5">
               {/* Card 01 — the toll */}
               <MpvCard
-                kicker="01 · The toll"
+                kicker="Deaths this year"
                 cardRef={tollCardRef}
                 summary={`${tollHeadline} ${yearDeaths.length} people ${tollSuffix} ${year}. Every case documented at policebrutalitytracker.co.ke`}
                 onDownload={() => downloadCardAsPng(tollCardRef, `the-toll-kenya-${year}.png`)}
               >
-                <p className="text-2xl sm:text-[1.7rem] font-bold text-slate-900 leading-relaxed">
+                <p className="text-2xl sm:text-[1.75rem] font-bold font-narrow text-ink leading-snug text-balance">
                   {year === currentYear ? (
                     <>Police have killed <Num>{yearDeaths.length}</Num> people in Kenya so far in{' '}
                       <YearSelect value={year} years={years} onChange={setSelectedYear} />.</>
@@ -466,12 +470,12 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
 
               {/* Card 02 — day by day */}
               <MpvCard
-                kicker="02 · Day by day"
+                kicker="Day by day"
                 cardRef={heatmapCardRef}
                 summary={`${daysHeadline} ${daysWithDeaths} ${daysSuffix} ${year} when police killed people in Kenya — see the day-by-day record at policebrutalitytracker.co.ke`}
                 onDownload={() => downloadCardAsPng(heatmapCardRef, `day-by-day-kenya-${year}.png`)}
               >
-                <p className="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                <p className="text-xl sm:text-2xl font-bold font-narrow text-ink leading-snug mb-6 text-balance">
                   {year === currentYear ? (
                     <>There have been <Num>{daysWithDeaths}</Num> days so far in {year} when police killed people in Kenya.</>
                   ) : (
@@ -481,18 +485,18 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
 
                 <div>
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="text-sm font-bold text-slate-700">Killings by police in {year}</h3>
+                    <h4 className="text-sm font-semibold text-ink">Killings by police in {year}</h4>
                     <div className="flex items-center gap-2">
                       {hoverDay ? (
-                        <span className="text-[11px] font-semibold text-slate-700">
-                          {hoverDay.label} — <span className="text-red-600">{hoverDay.count} {hoverDay.count === 1 ? 'death' : 'deaths'}</span>
+                        <span className="text-xs font-semibold text-ink tabular">
+                          {hoverDay.label}: <span className="text-death">{hoverDay.count} {hoverDay.count === 1 ? 'death' : 'deaths'}</span>
                         </span>
                       ) : (
-                        <span className="text-[11px] text-slate-500">hover a day</span>
+                        <span className="text-xs text-ink-muted">Point at a day for its count</span>
                       )}
-                      <div className="flex items-center gap-1 text-[10px] text-slate-500">
+                      <div className="flex items-center gap-1 text-[11px] text-ink-muted">
                         <span>0</span>
-                        {['#f1f5f9', '#fca5a5', '#ef4444', '#991b1b'].map((c) => (
+                        {['#E3E6E5', '#E59A9E', '#C0262D', '#7A1419'].map((c) => (
                           <span key={c} className="h-3.5 w-3.5 rounded-sm" style={{ backgroundColor: c }} />
                         ))}
                         <span>3+</span>
@@ -515,7 +519,7 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
                         const daysInMonth = new Date(year, mi + 1, 0).getDate();
                         return (
                           <g key={m}>
-                            <text x={bx} y={by + 10} fill="#475569" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+                            <text x={bx} y={by + 10} fill="#57606B" fontSize="10" fontWeight="600" fontFamily="Archivo, sans-serif">
                               {MONTHS_SHORT[mi]}
                             </text>
                             {Array.from({ length: daysInMonth }).map((_, di) => {
@@ -535,7 +539,9 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
                                   className="cursor-pointer"
                                   onMouseEnter={() => setHoverDay({ label: dateLabel, count })}
                                   onMouseLeave={() => setHoverDay(null)}
-                                />
+                                >
+                                  <title>{`${dateLabel}: ${count} ${count === 1 ? 'death' : 'deaths'}`}</title>
+                                </rect>
                               );
                             })}
                           </g>
@@ -548,19 +554,19 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
             </div>
 
             {/* Right column */}
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5">
               {/* Card 03 — per capita */}
               <MpvCard
-                kicker="03 · Per capita"
+                kicker="By population"
                 cardRef={perCapitaCardRef}
                 summary={`${topCounty ? `${topCounty.label} records the highest rate of police killings in Kenya: ${topCounty.rate} per 1 million residents.` : 'Police killings per 1 million residents by county.'} Data at policebrutalitytracker.co.ke`}
                 onDownload={() => downloadCardAsPng(perCapitaCardRef, `killings-per-capita-kenya-${years[0]}-${currentYear}.png`)}
               >
-                <p className="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                <p className="text-xl sm:text-2xl font-bold font-narrow text-ink leading-snug mb-6 text-balance">
                   {topCounty ? (
                     <>
-                      <span className="border-b-2 border-dotted border-red-400/70 text-red-600">{topCounty.label}</span>{' '}
-                      records the highest rate — <Num>{topCounty.rate}</Num> killings per 1 million
+                      {topCounty.label}{' '}
+                      has the highest rate: <Num>{topCounty.rate}</Num> killings per 1 million
                       residents since {years[0]}.
                     </>
                   ) : (
@@ -569,34 +575,34 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
                 </p>
 
                 <div>
-                  <h3 className="mb-3 text-center text-xs font-bold text-slate-700">
-                    Killings per 1 million people in Kenya, {years[0]}–{currentYear}
-                  </h3>
+                  <h4 className="mb-3 text-sm font-semibold text-ink">
+                    Killings per 1 million people, {years[0]}–{currentYear}
+                  </h4>
                   <ResponsiveContainer width="100%" height={260}>
                     <BarChart data={perCapita} layout="vertical" margin={{ top: 4, right: 24, bottom: 0, left: 0 }}>
-                      <CartesianGrid horizontal={false} stroke="rgba(0,0,0,0.06)" />
-                      <XAxis type="number" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <CartesianGrid horizontal={false} stroke="#E3E6E5" />
+                      <XAxis type="number" tick={{ fill: '#57606B', fontSize: 11, fontFamily: 'Archivo' }} axisLine={false} tickLine={false} />
                       <YAxis
                         type="category"
                         dataKey="label"
                         width={90}
-                        tick={{ fill: '#334155', fontSize: 12 }}
+                        tick={{ fill: '#18223A', fontSize: 12, fontFamily: 'Archivo' }}
                         axisLine={false}
                         tickLine={false}
                       />
                       <Tooltip
                         contentStyle={tooltipStyle}
-                        cursor={{ fill: 'rgba(0,0,0,0.04)' }}
+                        cursor={{ fill: 'rgba(24,34,58,0.05)' }}
                         formatter={(value: number) => [`${value} per 1M`, 'Rate']}
                       />
-                      <Bar dataKey="rate" radius={[0, 4, 4, 0]} barSize={16} label={{ position: 'right', fill: '#64748b', fontSize: 11 }}>
+                      <Bar dataKey="rate" radius={[0, 4, 4, 0]} barSize={16} label={{ position: 'right', fill: '#18223A', fontSize: 11, fontFamily: 'Archivo' }}>
                         {perCapita.map((entry, index) => (
-                          <Cell key={entry.county} fill={index === 0 ? '#ef4444' : 'rgba(148,163,184,0.45)'} />
+                          <Cell key={entry.county} fill={index === 0 ? '#C0262D' : '#AEB6BC'} />
                         ))}
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
-                  <p className="mt-2 text-right text-[10px] text-slate-500">
+                  <p className="mt-2 text-xs text-ink-muted">
                     Population data from the 2019 Kenya census
                   </p>
                 </div>
@@ -604,15 +610,15 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
 
               {/* Card 04 — year on year */}
               <MpvCard
-                kicker="04 · Year on year"
+                kicker="Compared with last year"
                 cardRef={yearOnYearCardRef}
                 summary={`Police have killed ${yearDeaths.length} people in Kenya in ${year}, compared with ${prevComparison.prevSamePeriod} in the same period of ${prevComparison.prevYear}. Data at policebrutalitytracker.co.ke`}
                 onDownload={() => downloadCardAsPng(yearOnYearCardRef, `year-on-year-kenya-${year}.png`)}
               >
-                <p className="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                <p className="text-xl sm:text-2xl font-bold font-narrow text-ink leading-snug mb-6 text-balance">
                   {year === years[0] ? (
                     <>
-                      {years[0]} is the first year in our record — police killed{' '}
+                      {years[0]} is the first year in our record. Police killed{' '}
                       <Num>{yearDeaths.length}</Num> people.
                     </>
                   ) : (
@@ -626,22 +632,22 @@ const DataModules = ({ cases, isLoading }: DataModulesProps) => {
                 </p>
 
                 <div>
-                  <h3 className="mb-3 text-xs font-bold text-slate-700">
-                    {deaths.length} total killings by police — cumulative by month
-                  </h3>
+                  <h4 className="mb-3 text-sm font-semibold text-ink">
+                    Running total of killings through each year ({deaths.length} in all)
+                  </h4>
                   <ResponsiveContainer width="100%" height={260}>
                     <LineChart data={yearlyCumulative} margin={{ top: 4, right: 8, bottom: 0, left: -24 }}>
-                      <CartesianGrid vertical={false} stroke="rgba(0,0,0,0.06)" />
-                      <XAxis dataKey="month" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                      <CartesianGrid vertical={false} stroke="#E3E6E5" />
+                      <XAxis dataKey="month" tick={{ fill: '#57606B', fontSize: 11, fontFamily: 'Archivo' }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fill: '#57606B', fontSize: 11, fontFamily: 'Archivo' }} axisLine={false} tickLine={false} allowDecimals={false} />
                       <Tooltip contentStyle={tooltipStyle} />
                       {years.map((y) => (
                         <Line
                           key={y}
                           type="monotone"
                           dataKey={String(y)}
-                          stroke={y === year ? '#ef4444' : 'rgba(148,163,184,0.3)'}
-                          strokeWidth={y === year ? 2.5 : 1.5}
+                          stroke={y === year ? '#C0262D' : '#C4CACD'}
+                          strokeWidth={2}
                           dot={false}
                           activeDot={{ r: 3 }}
                         />

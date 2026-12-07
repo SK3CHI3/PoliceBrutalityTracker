@@ -2,6 +2,19 @@ import { supabase, DatabaseCase, DatabaseCasePhoto, DatabaseCaseVideo, DatabaseC
 import { Case, SubmitCaseData } from '@/types'
 import { getCountyCentroid } from './countyCentroids'
 
+// Some imported records contain HTML entities (e.g. "Ndung&#039;u").
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
+export function decodeEntities(text: string | null | undefined): string {
+  if (!text) return ''
+  return text.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, code: string) => {
+    if (code[0] === '#') {
+      const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10)
+      return Number.isFinite(n) ? String.fromCodePoint(n) : m
+    }
+    return ENTITIES[code.toLowerCase()] ?? m
+  })
+}
+
 // Transform database case to frontend case format
 export function transformDatabaseCase(
   dbCase: DatabaseCase,
@@ -10,15 +23,15 @@ export function transformDatabaseCase(
 ): Case {
   return {
     id: dbCase.id,
-    victimName: dbCase.victim_name || 'Unknown',
+    victimName: decodeEntities(dbCase.victim_name) || 'Unknown',
     age: dbCase.age,
     date: dbCase.incident_date,
     time: dbCase.incident_time,
-    location: dbCase.location || '',
+    location: decodeEntities(dbCase.location),
     county: dbCase.county || '',
     coordinates: [dbCase.latitude, dbCase.longitude],
     type: dbCase.case_type || 'other',
-    description: dbCase.description || '',
+    description: decodeEntities(dbCase.description),
     status: dbCase.status || 'unconfirmed',
     photos: photos.map(p => p.photo_url),
     videoLinks: videos.map(v => v.video_url),
@@ -32,6 +45,22 @@ export function transformDatabaseCase(
     community_verified: dbCase.community_verified || false,
     needs_verification: dbCase.needs_verification ?? true,
     admin_approved_at: dbCase.admin_approved_at,
+  }
+}
+
+// Supabase returns at most 1000 rows per query; page through a whole table.
+// Media failures are logged and treated as empty so the cases still load.
+async function fetchAllRows<T>(table: string): Promise<T[]> {
+  const rows: T[] = []
+  const pageSize = 1000
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase.from(table).select('*').range(from, from + pageSize - 1)
+    if (error) {
+      console.error(`Error fetching ${table}:`, error)
+      return rows
+    }
+    rows.push(...((data || []) as T[]))
+    if (!data || data.length < pageSize) return rows
   }
 }
 
@@ -74,29 +103,20 @@ export async function fetchCases(): Promise<Case[]> {
     }
 
     // Fetch photos for all cases
-    const { data: photos, error: photosError } = await supabase
-      .from('case_photos')
-      .select('*')
+    const [photos, videos] = await Promise.all([
+      fetchAllRows<DatabaseCasePhoto>('case_photos'),
+      fetchAllRows<DatabaseCaseVideo>('case_videos'),
+    ])
 
-    if (photosError) {
-      console.error('Error fetching photos:', photosError)
-    }
+    // Index media by case once instead of filtering per case
+    const photosByCase = new Map<string, DatabaseCasePhoto[]>()
+    for (const p of photos) photosByCase.set(p.case_id, [...(photosByCase.get(p.case_id) || []), p])
+    const videosByCase = new Map<string, DatabaseCaseVideo[]>()
+    for (const v of videos) videosByCase.set(v.case_id, [...(videosByCase.get(v.case_id) || []), v])
 
-    // Fetch videos for all cases
-    const { data: videos, error: videosError } = await supabase
-      .from('case_videos')
-      .select('*')
-
-    if (videosError) {
-      console.error('Error fetching videos:', videosError)
-    }
-
-    // Transform and combine data
-    return allCases.map(dbCase => {
-      const casePhotos = photos?.filter(p => p.case_id === dbCase.id) || []
-      const caseVideos = videos?.filter(v => v.case_id === dbCase.id) || []
-      return transformDatabaseCase(dbCase, casePhotos, caseVideos)
-    })
+    return allCases.map(dbCase =>
+      transformDatabaseCase(dbCase, photosByCase.get(dbCase.id) || [], videosByCase.get(dbCase.id) || [])
+    )
 
   } catch (error) {
     console.error('Error in fetchCases:', error)

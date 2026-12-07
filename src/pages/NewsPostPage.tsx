@@ -1,84 +1,67 @@
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Calendar, User, Tag, Share2, Clock } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { Link, useParams } from 'react-router-dom';
+import { Share2 } from 'lucide-react';
 import { useNewsArticleBySlug, useAllPublishedNews } from '@/hooks/useNewsArticle';
 import SEOHead from '@/components/SEOHead';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import ArticleRenderer from '@/components/ArticleRenderer';
+import ArticleCover, { articleCaseIds } from '@/components/ArticleCover';
+import { firstImage } from '@/lib/articleImages';
+import { toast } from '@/components/ui/sonner';
+import { formatCaseDate } from '@/lib/caseTypes';
 
 const NewsPostPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const { data: article, isLoading, error } = useNewsArticleBySlug(slug || '');
   const { data: allArticles } = useAllPublishedNews();
 
-  const formatDate = (dateString?: string) => {
-    if (!dateString) return 'Unknown date';
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
-  };
-
-  const estimateReadTime = (content?: string) => {
-    if (!content) return '1 min read';
-    const words = content.split(/\s+/).length;
-    const minutes = Math.ceil(words / 200);
-    return `${minutes} min read`;
-  };
+  const readTime = (content?: string) => `${Math.max(1, Math.ceil((content || '').split(/\s+/).length / 200))} min read`;
 
   const handleShare = async () => {
     const url = window.location.href;
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: article?.title,
-          text: article?.excerpt,
-          url,
-        });
-      } catch {}
+        await navigator.share({ title: article?.title, text: article?.excerpt, url });
+      } catch {
+        /* user cancelled */
+      }
     } else {
-      navigator.clipboard.writeText(url);
+      navigator.clipboard?.writeText(url).then(
+        () => toast.success('Link copied.'),
+        () => toast.error("The link couldn't be copied.")
+      );
     }
   };
 
-  const getCategoryColor = (category?: string) => {
-    const colors: Record<string, string> = {
-      'Research & Analysis': 'bg-blue-600/20 text-blue-300 border-blue-500/30',
-      'Legal Guide': 'bg-green-600/20 text-green-300 border-green-500/30',
-      'Protest Coverage': 'bg-orange-600/20 text-orange-300 border-orange-500/30',
-      'Community Action': 'bg-purple-600/20 text-purple-300 border-purple-500/30',
-      'Policy & Reform': 'bg-yellow-600/20 text-yellow-300 border-yellow-500/30',
-      'Health & Justice': 'bg-pink-600/20 text-pink-300 border-pink-500/30',
-      'Gender & Justice': 'bg-indigo-600/20 text-indigo-300 border-indigo-500/30',
-    };
-    return colors[category || ''] || 'bg-gray-600/20 text-gray-300 border-gray-500/30';
-  };
-
-  // Related articles (same category, excluding current)
-  const relatedArticles = allArticles
-    ?.filter(a => a.id !== article?.id && a.category === article?.category)
-    .slice(0, 3) || [];
+  const related =
+    allArticles?.filter((a) => a.id !== article?.id && a.category === article?.category).slice(0, 3) || [];
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-400" />
+      <div className="min-h-screen bg-paper">
+        <SiteHeader />
+        <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6" aria-busy="true">
+          <div className="h-12 w-3/4 animate-pulse rounded bg-line" />
+          <div className="mt-8 space-y-3">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-4 animate-pulse rounded bg-line/70" />
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
 
   if (error || !article) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 flex items-center justify-center text-white">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Article Not Found</h1>
-          <p className="text-gray-400 mb-6">The article you're looking for doesn't exist or has been removed.</p>
-          <Button onClick={() => navigate('/news')} className="bg-red-600 hover:bg-red-700">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to News
-          </Button>
+      <div className="min-h-screen bg-paper">
+        <SiteHeader />
+        <div className="mx-auto max-w-xl px-4 py-24 text-center sm:px-6">
+          <h1 className="text-2xl font-bold font-narrow">This article isn't available</h1>
+          <p className="mt-2 text-ink-muted">The link may be mistyped, or the article may have been unpublished.</p>
+          <Link to="/news" className="mt-6 inline-block font-semibold underline underline-offset-4">
+            See all news
+          </Link>
         </div>
       </div>
     );
@@ -135,133 +118,71 @@ const NewsPostPage = () => {
         structuredData={[articleStructuredData, breadcrumbData]}
       />
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 text-white">
-        {/* Header Bar */}
-        <div className="bg-black/30 backdrop-blur-xl border-b border-white/10 sticky top-0 z-40">
-          <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-            <Button
-              variant="ghost"
-              onClick={() => navigate('/news')}
-              className="text-gray-300 hover:text-white"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              All Articles
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={handleShare}
-              className="text-gray-300 hover:text-white"
-            >
-              <Share2 className="w-4 h-4 mr-2" />
-              Share
-            </Button>
-          </div>
-        </div>
-
-        {/* Article Content */}
-        <article className="max-w-4xl mx-auto px-4 py-12">
-          {/* Article Header */}
-          <header className="mb-12">
-            <div className="flex flex-wrap gap-2 mb-6">
+      <div className="min-h-screen bg-paper text-ink">
+        <SiteHeader />
+        <main className="px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
+          <article className="mx-auto max-w-[44rem]">
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-muted">
+              <Link to="/news" className="hover:text-ink hover:underline">
+                News
+              </Link>
               {article.category && (
-                <Badge className={getCategoryColor(article.category)}>
+                <>
+                  <span aria-hidden="true"> / </span>
                   {article.category}
-                </Badge>
+                </>
               )}
-              {article.isAiGenerated && (
-                <Badge className="bg-purple-600/20 text-purple-300 border-purple-500/30">
-                  AI Generated
-                </Badge>
-              )}
-            </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight text-white">
-              {article.title}
-            </h1>
-            {article.excerpt && (
-              <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-                {article.excerpt}
-              </p>
-            )}
-            <div className="flex flex-wrap items-center gap-6 text-sm text-gray-400 pb-6 border-b border-white/10">
-              <span className="flex items-center gap-2">
-                <User className="w-4 h-4" />
-                {article.author}
-              </span>
-              <span className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
-                {formatDate(article.published_at || article.created_at)}
-              </span>
-              <span className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                {estimateReadTime(article.content)}
-              </span>
-            </div>
-          </header>
-
-          {/* Article Body - Rendered Content */}
-          <ArticleRenderer content={article.content || ''} />
-
-          {/* Tags */}
-          {article.tags && article.tags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 mb-12 mt-12 pt-8 border-t border-white/10">
-              <Tag className="w-4 h-4 text-gray-400" />
-              {article.tags.map((tag, i) => (
-                <Badge key={i} variant="outline" className="border-white/20 text-gray-300">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          )}
-
-          {/* Author Card */}
-          <div className="bg-white/5 border border-white/10 rounded-lg p-6 mb-12 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-red-600/20 flex items-center justify-center flex-shrink-0">
-              <User className="w-6 h-6 text-red-400" />
-            </div>
-            <div>
-              <p className="font-semibold text-white">{article.author}</p>
-              <p className="text-sm text-gray-400">PoliceBrutalityTracker</p>
-            </div>
-          </div>
-
-          {/* Related Articles */}
-          {relatedArticles.length > 0 && (
-            <section className="mt-12">
-              <h2 className="text-2xl font-bold mb-6 text-white">Related Articles</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {relatedArticles.map((related) => (
-                  <Link
-                    key={related.id}
-                    to={`/news/${related.id}`}
-                    className="block group"
-                  >
-                    <div className="bg-white/5 border border-white/10 hover:bg-white/10 hover:border-red-500/30 transition-all h-full rounded-lg p-4">
-                      <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors mb-2 line-clamp-2">
-                        {related.title}
-                      </h3>
-                      <p className="text-sm text-gray-400">
-                        {formatDate(related.published_at || related.created_at)}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
+            </nav>
+            <header className="mb-10 border-b border-line pb-6">
+              <h1 className="text-4xl font-bold leading-[1.06] tracking-tight font-narrow text-balance sm:text-5xl">
+                {article.title}
+              </h1>
+              {article.excerpt && <p className="mt-4 font-serif text-xl leading-relaxed text-ink-muted">{article.excerpt}</p>}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-muted">
+                <p>
+                  {article.author} <span aria-hidden="true">/</span> {formatCaseDate(article.published_at || article.created_at)}{' '}
+                  <span aria-hidden="true">/</span> {readTime(article.content)}
+                  {article.isAiGenerated && <span className="ml-2 rounded border border-line px-1.5 py-0.5 text-xs">Written with AI assistance</span>}
+                </p>
+                <button onClick={handleShare} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline">
+                  <Share2 className="h-4 w-4" aria-hidden="true" />
+                  Share
+                </button>
               </div>
-            </section>
-          )}
+            </header>
 
-          {/* CTA */}
-          <div className="text-center mt-16 pt-8 border-t border-white/10">
-            <p className="text-gray-400 mb-6">Explore more from PoliceBrutalityTracker</p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button onClick={() => navigate('/news')} variant="outline" className="border-white/20 text-gray-300 hover:bg-white/10">
-                More Articles
-              </Button>
-              <Button onClick={() => navigate('/map')} className="bg-red-600 hover:bg-red-700">
-                View Interactive Map
-              </Button>
-            </div>
-          </div>
-        </article>
+            {!firstImage(article.content) && (
+              <figure className="mb-10">
+                <ArticleCover article={article} />
+                <figcaption className="mt-2 font-sans text-sm leading-snug text-ink-muted">
+                  {articleCaseIds(article).length > 0
+                    ? 'Where the cases in this article happened. Faint dots are other deaths on record.'
+                    : 'Deaths involving police on record across Kenya.'}
+                </figcaption>
+              </figure>
+            )}
+            <ArticleRenderer content={article.content || ''} />
+          </article>
+
+          {related.length > 0 && (
+            <aside aria-labelledby="related-heading" className="mx-auto mt-16 max-w-7xl border-t-2 border-ink pt-6">
+              <h2 id="related-heading" className="text-xl font-bold font-narrow">
+                More on {article.category?.toLowerCase() || 'this'}
+              </h2>
+              <ul className="mt-4 grid gap-8 md:grid-cols-3">
+                {related.map((r) => (
+                  <li key={r.id}>
+                    <p className="text-sm text-ink-muted">{formatCaseDate(r.published_at || r.created_at, 'short')}</p>
+                    <Link to={`/news/${r.id}`} className="mt-1 block text-lg font-bold leading-snug font-narrow hover:underline">
+                      {r.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+        </main>
+        <SiteFooter />
       </div>
     </>
   );
